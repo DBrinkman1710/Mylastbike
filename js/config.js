@@ -358,11 +358,18 @@
     let teLaat = false;
     const klok = setTimeout(function () { teLaat = true; stop.abort(); }, 15000);
 
-    fetch(leadUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
-      signal: stop.signal
+    // Eerst via onze eigen server (Yippie en mail), alleen als die weigert rechtstreeks naar Yippie.
+    function post(adres, inhoud) {
+      return fetch(adres, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(inhoud),
+        signal: stop.signal
+      });
+    }
+    const lok = $("f_website") ? $("f_website").value : "";
+    post("/api/lead", Object.assign({ website: lok }, payload)).then(function (res) {
+      return res.ok || res.status === 422 || lok ? res : post(leadUrl, payload);
     }).then(function (res) {
       if (res.ok) bijSucces();
       else if (res.status === 422) meld("Versturen mislukt. Controleer je gegevens en probeer het nog eens, of mail ons op", true);

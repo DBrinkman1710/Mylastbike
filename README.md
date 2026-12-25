@@ -23,7 +23,7 @@ Na een wijziging in css of js: verhoog `?v=` in `index.html`, dan laadt elke bro
 
 ## Formulier
 
-Aanvragen gaan naar GetYippie (instellingen in `js/data.js`), in de kolommen Aanvragen en Interesse. Versturen werkt alleen op mylastbike.com en www.mylastbike.com. Op elke andere plek, zoals een testversie, wordt niets verstuurd.
+Het formulier stuurt naar `/api/lead` (`functions/api/lead.js`, een Cloudflare Pages Function). Die zet de aanvraag in GetYippie, in de kolom Aanvragen of Interesse, en mailt hem via Resend door. Voor de mail zijn in Cloudflare Pages twee variabelen nodig: `RESEND_API_KEY` (secret) en `LEAD_MAIL_VAN`, bijvoorbeeld `My Last Bike <site@mylastbike.com>`. Optioneel: `LEAD_MAIL_NAAR`. Versturen werkt alleen op mylastbike.com en www.mylastbike.com. Op elke andere plek, zoals een testversie, wordt niets verstuurd.
 
 ## Online zetten
 

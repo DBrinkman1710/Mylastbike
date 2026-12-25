@@ -15,6 +15,18 @@
     if (v) el.href = "mailto:" + v;
   });
 
+  // Kon het fietsmodel niet getekend worden, dan staat er een foto in de hero
+  window.addEventListener("load", function () {
+    var plek = document.querySelector(".st-bike");
+    if (!plek || plek.querySelector("svg")) return;
+    var foto = new Image();
+    foto.className = "st-photo";
+    foto.src = "img/road.webp";
+    foto.alt = "De titanium fiets in road opzet, zijaanzicht";
+    plek.closest(".st-scene").classList.remove("st-live", "st-kalm");
+    plek.appendChild(foto);
+  });
+
   // ───── 2. Menu op kleine schermen ─────
   var knop = document.getElementById("nav_toggle");
   var menu = document.getElementById("nav_links");
@@ -176,9 +188,11 @@
   }
   window.addEventListener("scroll", vraagFrame, { passive: true });
   window.addEventListener("resize", vraagFrame);
-  rustig.addEventListener("change", function () {
+  function anders() {
     fotos.forEach(function (f) { f.style.transform = ""; });
     vraagFrame();
-  });
+  }
+  if (rustig.addEventListener) rustig.addEventListener("change", anders);
+  else rustig.addListener(anders);   // Safari voor versie 14
   vraagFrame();
 })();

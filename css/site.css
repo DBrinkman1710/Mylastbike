@@ -97,6 +97,7 @@ h1{font-size:clamp(58px,min(7.6vw,17vh),148px);line-height:.92;letter-spacing:-.
 }
 .echt_photo{position:relative;padding-block:clamp(24px,3vw,48px)}
 .echt_photo img{position:relative;width:100%;transform-origin:0 60%}
+@media (prefers-reduced-motion:no-preference){[data-settle]{will-change:transform}}
 /* zachte schaduw op de studiovloer, van achterwiel naar voorwiel */
 .echt_photo::before{
   content:"";position:absolute;left:-12%;top:78%;width:112%;height:19%;rotate:-14deg;

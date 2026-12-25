@@ -156,3 +156,6 @@
 @media(prefers-reduced-motion:reduce){
   .c-knop,.c-balk,.c-balk.is-zichtbaar{transition:none}
 }
+
+/* Lokveld tegen spamrobots: onzichtbaar voor bezoekers */
+.k-lok{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
