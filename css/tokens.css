@@ -1,0 +1,18 @@
+/* MY LAST BIKE: gedeelde tokens. Alle stylesheets gebruiken deze waarden. */
+:root{
+  color-scheme:light;
+  --black:#000; --night:#17181a; --night-2:#232528;   /* donkere vlakken */
+  --white:#fff; --mist:#f4f4f2;                       /* lichte vlakken */
+  --ink:#17181a; --ink-2:#55595e;                     /* tekst op licht */
+  --on-dark:#f5f5f3; --on-dark-2:#b4b8bc;             /* tekst op donker */
+  --line:#dcddda; --line-dark:#3a3d41;
+  --ti-1:#e9e6df; --ti-2:#b9b6ae; --ti-3:#8b8a85; --ti-4:#4f5052; /* titanium, licht naar donker */
+  --accent:#3346c9;          /* geanodiseerd titaniumblauw: alleen interactie */
+  --accent-dark:#9aa8ff;     /* zelfde accent op donker */
+  --tape:#b5622c;            /* cognac stuurlint, alleen in het fietsmodel (gravel) */
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:18px; --pill:999px;
+  --gut:max(5vw,20px); --wide:1240px;
+  --band:clamp(72px,10vw,136px);
+  --ease:cubic-bezier(.22,.7,.2,1);
+}

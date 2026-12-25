@@ -7,6 +7,7 @@ window.SITE_DATA = {
 
   // Prijs en levering
   prijs: "vanaf €4.999",
+  basis_prijs: 4999,          // zelfde bedrag als getal, voor het totaal in de configurator
   levertijd: "wordt nog bepaald",
 
   // CO2 en duurzaamheid
@@ -31,8 +32,7 @@ window.SITE_DATA = {
   mailadres: "info@mylastbike.com",
 
   // Yippie lead capture. De formulieren sturen leads rechtstreeks naar Yippie.
-  // Vervang JOUW_SLUG door de tenant slug uit Yippie:
-  //   Instellingen → Workspace → Enquiry form snippet (de code in /public/lead/<slug>).
+  // De slug staat in Yippie bij Instellingen → Workspace → Enquiry form snippet.
   // yippie_stage_* moeten exact overeenkomen met de Kanban stagenamen in Yippie.
   yippie_api: "https://app.getyippie.com/api/v1/public/lead/",
   yippie_slug: "my-last-bike",

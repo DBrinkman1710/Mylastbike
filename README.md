@@ -4,28 +4,27 @@ Eén lange pagina, statisch, geen build stap. Open `index.html` in de browser en
 
 ## Cijfers aanpassen (prijs, levertijd, CO2)
 
-Alles wat kan veranderen staat in **`data.js`**. Pas de waarde aan, deploy opnieuw, klaar. Geen enkel ander bestand hoeft aangeraakt te worden.
+Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy opnieuw, klaar. Zet bij een nieuwe prijs ook het getal `basis_prijs` goed, daar rekent de configurator mee.
 
-## Fotolijst
+## Opbouw
 
-Elke placeholder op de site vertelt precies wat je moet schieten. Sla de foto op onder de exacte bestandsnaam in `shots/` en hij verschijnt vanzelf:
+| Bestand | Wat |
+|---|---|
+| `index.html` | Alle secties en teksten |
+| `css/tokens.css` | Kleuren, lettertype en maten |
+| `css/site.css`, `css/bike.css`, `css/config.css` | Pagina, fietsmodel met scrollscène, configurator en formulier |
+| `js/bike.js` | Getekend fietsmodel (SVG) en de scrollscène |
+| `js/config.js` | Configurator en aanvraagformulier |
+| `js/site.js` | Menu, road/gravel wissel, geometrietabel |
+| `img/` | Bewerkte foto's voor de site |
+| `shots/` | Originele foto's, niet meer direct op de site gebruikt |
 
-| Bestand | Wat | Verhouding |
-|---|---|---|
-| `shots/shot_01_hero.jpg` | Hele fiets in het landschap, zijaanzicht, daglicht | liggend, minimaal 2400 px breed |
-| `shots/shot_02_road.jpg` | Zijaanzicht in road opzet, strakke achtergrond | 3:2 |
-| `shots/shot_03_gravel.jpg` | Zijaanzicht in gravel opzet, grindpad of ruig terrein | 3:2 |
-| `shots/shot_04_lasnaad.jpg` | Macro van een lasnaad, bijvoorbeeld balhoofdbuis | 1:1 vierkant |
-| `shots/shot_05_detail.jpg` | Achtervork of dropout, schuin van achteren | 4:5 staand |
+Na een wijziging in css of js: verhoog `?v=` in `index.html`, dan laadt elke browser de nieuwe versie.
 
-Tip: schiet in daglicht, geborsteld titanium komt het best uit bij zacht bewolkt licht zonder harde reflecties.
+## Formulier
 
-## Formulier koppelen
-
-1. Maak een gratis account op formspree.io en maak een nieuw formulier
-2. Zet de endpoint URL in `data.js` bij `formspree`
-3. Tot die tijd toont het formulier netjes een mailadres als fallback
+Aanvragen gaan naar GetYippie (instellingen in `js/data.js`), in de kolommen Aanvragen en Interesse. Versturen werkt alleen op mylastbike.com en www.mylastbike.com. Op elke andere plek, zoals een testversie, wordt niets verstuurd.
 
 ## Online zetten
 
-Gratis via Vercel of Netlify: sleep de map in hun dashboard, of koppel een git repo. Domein kan later aan beide worden gehangen.
+Cloudflare Pages deployt automatisch vanaf GitHub.

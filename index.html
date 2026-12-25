@@ -3,277 +3,409 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Last Bike · Eén titanium frame voor de rest van je leven</title>
+  <title>My Last Bike</title>
   <meta name="description" content="Eén titanium frame dat racefiets en gravelbike is. Geassembleerd in Nederland. Gebouwd om je laatste fiets te zijn.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%2317181a'/%3E%3Cpath transform='translate(28 28) scale(.72)' fill='%23e9e6df' d='M16.6 87.2V108.1H52.7C44.2 130.3 29.6 148.4 12 158.8C17.4 162.1 26.2 170.6 29.9 175.4C52.7 160.1 71.9 131.2 80.8 92.6L66 86.5L62.1 87.2ZM56.7 31.8C73.7 36.2 95.2 43.4 111.1 50.5H42.1V71.7H88.7V160.5C88.7 163.4 87.6 164.3 84.3 164.5C81 164.7 69.3 164.7 60.1 164.2C63.2 170.1 66.5 180.1 67.6 186.3C83.4 186.3 94.5 186.2 102.2 182.6C110.2 178.9 112.6 172.8 112.6 160.8V118.5C126.4 144 145.7 163.8 172.5 176C175.8 169.9 182.8 160.6 188 156.2C166.4 147.9 149.4 134 136.4 116.3C150.5 106.7 167.3 92.8 181.5 80.2L161.2 65.1C152.3 76 138.3 89.1 125.7 99.3C120.3 89.1 116.1 78.2 112.6 66.5V51C117 53 121.1 55.1 124.2 56.9L136.1 36.4C120.3 28.1 89.3 18.1 67.8 13.7Z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20260820">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=20261225">
+  <link rel="stylesheet" href="css/site.css?v=20261225">
+  <link rel="stylesheet" href="css/bike.css?v=20261225">
+  <link rel="stylesheet" href="css/config.css?v=20261225">
+  <!-- Zonder JavaScript blijft het menu gewoon open staan -->
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
-  <header class="site_header">
-    <a class="wordmark" href="#top">
-      <svg class="wordmark_icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true">
-        <defs><linearGradient id="ti_grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C7CBCD"/><stop offset="50%" stop-color="#878E94"/><stop offset="100%" stop-color="#3E4347"/></linearGradient></defs>
-        <text x="100" y="148" text-anchor="middle" font-family="Archivo, system-ui, sans-serif" font-weight="800" font-size="160" fill="url(#ti_grad)">永</text>
-      </svg>
-      MY LAST BIKE
-    </a>
-    <nav aria-label="Hoofdnavigatie">
-      <a href="#fiets">De fiets</a>
-      <a href="#materiaal">Materiaal</a>
-      <a href="#geometrie">Geometrie</a>
-      <a href="#configurator">Bouw</a>
-      <a href="#prijs">Prijs</a>
-      <a class="nav_cta" href="#contact">Aanvragen</a>
-    </nav>
+  <a class="skip" href="#inhoud">Naar de inhoud</a>
+
+  <!-- ───── Navigatie ───── -->
+  <header class="nav" id="nav">
+    <div class="nav_bar">
+      <a class="brand" href="#top">
+        <svg class="brand_mark" viewBox="0 0 200 200" width="30" height="30" aria-hidden="true">
+          <defs><linearGradient id="merk_ti" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f1f2f2"/><stop offset="55%" stop-color="#b4babe"/><stop offset="100%" stop-color="#7f868b"/></linearGradient></defs>
+          <path d="M16.6 87.2V108.1H52.7C44.2 130.3 29.6 148.4 12 158.8C17.4 162.1 26.2 170.6 29.9 175.4C52.7 160.1 71.9 131.2 80.8 92.6L66 86.5L62.1 87.2ZM56.7 31.8C73.7 36.2 95.2 43.4 111.1 50.5H42.1V71.7H88.7V160.5C88.7 163.4 87.6 164.3 84.3 164.5C81 164.7 69.3 164.7 60.1 164.2C63.2 170.1 66.5 180.1 67.6 186.3C83.4 186.3 94.5 186.2 102.2 182.6C110.2 178.9 112.6 172.8 112.6 160.8V118.5C126.4 144 145.7 163.8 172.5 176C175.8 169.9 182.8 160.6 188 156.2C166.4 147.9 149.4 134 136.4 116.3C150.5 106.7 167.3 92.8 181.5 80.2L161.2 65.1C152.3 76 138.3 89.1 125.7 99.3C120.3 89.1 116.1 78.2 112.6 66.5V51C117 53 121.1 55.1 124.2 56.9L136.1 36.4C120.3 28.1 89.3 18.1 67.8 13.7Z" fill="url(#merk_ti)"/>
+        </svg>
+        My Last Bike
+      </a>
+      <nav class="nav_links" id="nav_links" aria-label="Hoofdnavigatie">
+        <a href="#fiets">De fiets</a>
+        <a href="#materiaal">Materiaal</a>
+        <a href="#geometrie">Geometrie</a>
+        <a href="#configurator">Samenstellen</a>
+        <a href="#prijs">Prijs</a>
+      </nav>
+      <a class="nav_cta" href="#contact"><span>Aanvragen</span></a>
+      <button class="nav_toggle" id="nav_toggle" type="button" aria-expanded="false" aria-controls="nav_links" aria-label="Menu">
+        <span class="nav_lines" aria-hidden="true"></span>
+      </button>
+    </div>
   </header>
 
-  <main id="top">
+  <main id="inhoud">
 
-    <!-- ══════════ HERO ══════════ -->
-    <section class="hero">
-      <figure class="shot hero_shot">
-        <img src="shots/shot_01_hero.jpg" alt="De fiets, volledig zijaanzicht in het landschap">
-        <figcaption class="shot_brief">
-          <span class="shot_num">FOTO 01</span>
-          <span>Hele fiets in het landschap, zijaanzicht, daglicht</span>
-          <span>Liggend, minimaal 2400 px breed · bestand: shots/shot_01_hero.jpg</span>
-        </figcaption>
-      </figure>
-      <div class="hero_text">
-        <h1>Je laatste<br>fiets.</h1>
-        <p class="hero_sub">Eén titanium frame dat racefiets en gravelbike is. Gebouwd om elke fiets na deze overbodig te maken.</p>
-        <a class="cta" href="#contact">Vraag het frame aan</a>
-      </div>
-    </section>
+    <!-- ───── Hero en scrollscene: partials/story.html ───── -->
+<section class="st-scene dark" id="top">
+  <div class="hero_text">
+    <h1>Je laatste<br>fiets.</h1>
+    <p class="hero_sub">Eén titanium frame dat racefiets en gravelbike is. Gebouwd om elke fiets na deze overbodig te maken.</p>
+    <div class="actions">
+      <a class="btn" href="#contact">Vraag het frame aan</a>
+      <a class="more" href="#configurator">Stel je fiets samen</a>
+    </div>
+    <p class="hero_price">Complete fiets <span data-key="prijs">vanaf €4.999</span></p>
+  </div>
 
-    <!-- ══════════ MANIFEST ══════════ -->
-    <section class="manifest">
-      <p class="manifest_line">De fietsindustrie draait op vernieuwen. Elk jaar nieuwe jaargangen, nieuwe redenen om te upgraden, en materialen die na tien jaar geen onderdelen meer kennen. Een fiets van vijf jaar oud is technisch prima maar voelt al verouderd.</p>
-      <p class="manifest_line">Titanium veroudert niet op die manier. Het roest niet, vermoeit nauwelijks en heeft geen lak nodig. Een goed gebouwd frame overleeft de componenten die erop zitten, en ziet ze meerdere keren vervangen worden. Titanium is tijdloos.</p>
-      <hr class="manifest_rule">
-      <p class="manifest_line small">Niet alleen het frame. We selecteren elk onderdeel op kwaliteit en levensduur, niet op jaargangcyclus. Slijtdelen gaan niet eeuwig mee, maar wat je vervangt komt terug op een frame dat blijft.</p>
-      <p class="manifest_line small">Daarom bouwen we er precies één. Geen jaargangen. Geen collecties. Geen opvolger.</p>
-    </section>
-
-    <!-- ══════════ TRIPTYCH ══════════ -->
-    <div class="triptych" aria-hidden="true">
-      <div class="triptych_panel">
-        <img src="shots/triptych_1.jpg" alt="">
-        <span class="triptych_word">Built.</span>
-      </div>
-      <div class="triptych_panel">
-        <img src="shots/triptych_2.jpg" alt="">
-        <span class="triptych_word">To.</span>
-      </div>
-      <div class="triptych_panel">
-        <img src="shots/triptych_3.jpg" alt="">
-        <span class="triptych_word">Last.</span>
-      </div>
+  <!-- Het podium blijft staan tijdens het scrollen. js/bike.js tekent hier de fiets en regelt de beweging. -->
+  <div class="st-stage">
+    <div class="st-light" aria-hidden="true"></div>
+    <div class="st-bike">
+      <noscript><img class="st-photo" src="img/road.webp" width="1900" height="1311" alt="De titanium fiets in road opzet, zijaanzicht"></noscript>
     </div>
 
-    <!-- ══════════ DE FIETS + TOGGLE ══════════ -->
-    <section class="fiets" id="fiets">
-      <div class="section_head">
-        <p class="eyebrow">HET FRAME</p>
-        <h2>Eén frame, twee fietsen</h2>
+    <!-- Labels bij de losse onderdelen -->
+    <div class="st-labels" aria-hidden="true">
+      <svg class="st-lines"><path d=""/></svg>
+      <p data-label="zadel"><strong>Zadel</strong><span>Selle Italia of je eigen</span></p>
+      <p data-label="cockpit"><strong>Carbon cockpit</strong></p>
+      <p data-label="frame"><strong>Titanium frame</strong><span>3Al/2.5V</span></p>
+      <p data-label="groep"><strong>Groepenset</strong></p>
+      <p data-label="wiel"><strong>Wielset</strong></p>
+    </div>
+
+    <!-- Een kort bijschrift per moment. Zonder beweging is dit een gewone lijst. -->
+    <ul class="st-steps">
+      <li class="st-step">
+        <h2>We bouwen er precies één.</h2>
+        <p><b>Geen jaargangen.</b> <b>Geen collecties.</b> <b>Geen opvolger.</b></p>
+      </li>
+      <li class="st-step">
+        <h2>Slijtdelen vervang je.</h2>
+        <p class="st-alleen-lijst">Wat je vervangt, komt terug op een frame dat blijft.</p>
+      </li>
+      <li class="st-step">
+        <h2>Eén frame. Dat blijft.</h2>
+        <p>Titanium roest niet en heeft geen lak nodig.</p>
+      </li>
+      <li class="st-step">
+        <h2>Andere wielset erin en je staat op gravel.</h2>
+        <p>Het frame heeft bandenruimte <span data-key="bandenruimte_gravel">tot 45 mm</span>.</p>
+      </li>
+    </ul>
+
+    <!-- Alleen gevuld als er geen beweging is -->
+    <div class="st-end">
+      <noscript><img class="st-photo" src="img/gravel.webp" width="1900" height="1311" alt="De titanium fiets in gravel opzet, zijaanzicht"></noscript>
+    </div>
+  </div>
+</section>
+
+    <!-- ───── De echte fiets ───── -->
+    <section class="echt dark" aria-labelledby="echt_kop">
+      <div class="echt_photo">
+        <img data-settle src="img/hero.webp" width="1700" height="1962" loading="lazy" alt="Foto van de titanium fiets schuin van achteren, met zwarte carbon wielen en een geborsteld frame">
+      </div>
+      <div class="echt_text">
+        <h2 id="echt_kop">Titanium is tijdloos.</h2>
+        <p>Het roest niet, vermoeit nauwelijks en heeft geen lak nodig. Een goed gebouwd frame overleeft de componenten die erop zitten, en ziet ze meerdere keren vervangen worden.</p>
+      </div>
+    </section>
+
+    <!-- ───── Manifest ───── -->
+    <section class="manifest light" aria-labelledby="manifest_kop">
+      <div class="wrap">
+        <h2 class="manifest_lead" id="manifest_kop">De fietsindustrie draait op vernieuwen.</h2>
+        <div class="manifest_cols">
+          <p>Elk jaar nieuwe jaargangen, nieuwe redenen om te upgraden, en materialen die na tien jaar geen onderdelen meer kennen. Een fiets van vijf jaar oud is technisch prima maar voelt al verouderd.</p>
+          <p>Niet alleen het frame. We selecteren elk onderdeel op kwaliteit en levensduur, niet op jaargangcyclus. Slijtdelen gaan niet eeuwig mee, maar wat je vervangt komt terug op een frame dat blijft.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── De fiets: road en gravel ───── -->
+    <section class="fiets dark" id="fiets" aria-labelledby="fiets_kop">
+      <div class="wrap fiets_head">
+        <h2 id="fiets_kop">Eén frame, twee fietsen</h2>
       </div>
 
-      <div class="mode_switch" role="group" aria-label="Kies opzet">
-        <button type="button" class="mode_btn is_active" data-mode="road" aria-pressed="true">ROAD</button>
-        <button type="button" class="mode_btn" data-mode="gravel" aria-pressed="false">GRAVEL</button>
-        <span class="mode_indicator" aria-hidden="true"></span>
+      <div class="stage" id="stage" data-mode="road">
+        <div class="seg" role="group" aria-label="Kies opzet">
+          <button type="button" id="mode_road" data-mode="road" aria-pressed="true">Road</button>
+          <button type="button" id="mode_gravel" data-mode="gravel" aria-pressed="false">Gravel</button>
+        </div>
+        <div class="stage_photos">
+          <img data-photo="road" src="img/road.webp" width="1900" height="1311" loading="lazy" alt="De fiets in road opzet, zijaanzicht, met zwart stuurlint en gladde banden">
+          <img data-photo="gravel" src="img/gravel.webp" width="1900" height="1311" loading="lazy" aria-hidden="true" alt="De fiets in gravel opzet, zijaanzicht, met cognackleurig stuurlint en gravelbanden">
+        </div>
       </div>
 
-      <div class="fiets_grid">
-        <figure class="shot fiets_shot">
-          <img id="mode_img" src="shots/shot_02_road.jpg" alt="De fiets in road opzet, zijaanzicht">
-          <figcaption class="shot_brief">
-            <span class="shot_num" id="mode_shot_num">FOTO 02</span>
-            <span id="mode_shot_text">Zijaanzicht in road opzet, strakke achtergrond</span>
-            <span id="mode_shot_file">Verhouding 3:2 · bestand: shots/shot_02_road.jpg</span>
-          </figcaption>
-        </figure>
+      <dl class="wrap specs">
+        <div><dt>Opzet</dt><dd data-mode-field="opzet">Snel op asfalt, lange trainingen, wedstrijden</dd></div>
+        <div><dt>Wissel</dt><dd data-mode-field="wissel">Andere wielset erin en je staat op gravel</dd></div>
+        <div><dt>Bandenruimte</dt><dd data-mode-field="bandenruimte">tot 45 mm</dd></div>
+        <div><dt>Legering</dt><dd data-key="legering">3Al/2.5V titanium</dd></div>
+        <div><dt>Framegewicht</dt><dd data-key="framegewicht">volgt na weging</dd></div>
+      </dl>
+    </section>
 
-        <dl class="spec_list">
-          <div class="spec_row">
-            <dt>Bandenruimte</dt>
-            <dd data-mode-field="bandenruimte">tot 45 mm</dd>
-          </div>
-          <div class="spec_row">
-            <dt>Opzet</dt>
-            <dd data-mode-field="opzet">Snel op asfalt, lange trainingen, wedstrijden</dd>
-          </div>
-          <div class="spec_row">
-            <dt>Wissel</dt>
-            <dd data-mode-field="wissel">Ander wielset erin en je staat op gravel</dd>
-          </div>
-          <div class="spec_row">
-            <dt>Legering</dt>
-            <dd data-key="legering">3Al/2.5V titanium</dd>
-          </div>
-          <div class="spec_row">
-            <dt>Framegewicht</dt>
-            <dd data-key="framegewicht">volgt na weging</dd>
-          </div>
+    <!-- ───── Materiaal ───── -->
+    <section class="materiaal light" id="materiaal" aria-labelledby="materiaal_kop">
+      <div class="materiaal_text">
+        <h2 id="materiaal_kop">Geborsteld titanium, geen lak</h2>
+        <p class="lead">Het frame is gebouwd uit 3Al/2.5V titanium buizen en wordt geassembleerd in Nederland. De afwerking is geborsteld metaal, dus krassen poets je weg in plaats van dat je ze overspuit.</p>
+        <dl class="facts">
+          <div><dt>Legering</dt><dd data-key="legering">3Al/2.5V titanium</dd></div>
+          <div><dt>Afwerking</dt><dd>Geborsteld, ongelakt</dd></div>
+          <div><dt>Assemblage</dt><dd>Nederland</dd></div>
+          <div><dt>Remmen</dt><dd>Vlakke montage schijfrem</dd></div>
         </dl>
       </div>
+      <div class="materiaal_photo">
+        <img data-settle src="img/detail.webp" width="1400" height="1867" loading="lazy" alt="Het titanium frame van dichtbij, waar bovenbuis, zitbuis en achtervork samenkomen">
+      </div>
     </section>
 
-    <!-- ══════════ MATERIAAL ══════════ -->
-    <section class="materiaal" id="materiaal">
-      <div class="materiaal_grid">
-        <div class="materiaal_text">
-          <p class="eyebrow">MATERIAAL</p>
-          <h2>Geborsteld titanium, geen lak</h2>
-          <p>Het frame is gebouwd uit 3Al/2.5V titanium buizen en wordt geassembleerd in Nederland. De lasnaden blijven zichtbaar. De afwerking is geborsteld metaal, dus krassen poets je weg in plaats van dat je ze overspuit.</p>
-          <ul class="fact_list">
-            <li><span>Legering</span><span data-key="legering">3Al/2.5V titanium</span></li>
-            <li><span>Afwerking</span><span>Geborsteld, ongelakt</span></li>
-            <li><span>Assemblage</span><span>Nederland</span></li>
-            <li><span>Remmen</span><span>Vlakke montage schijfrem</span></li>
-          </ul>
+    <!-- ───── Geometrie ───── -->
+    <section class="geometrie mist" id="geometrie" aria-labelledby="geo_kop">
+      <div class="wrap">
+        <div class="geo_head">
+          <h2 id="geo_kop">Jouw maat komt van een bikefitter, niet uit een dropdown</h2>
+          <p class="lead">We bouwen aan een netwerk van bikefitters in Nederland. Zij meten je op voordat je bestelt, en die meting bepaalt je maat en afbouw.</p>
         </div>
-        <figure class="shot weld_shot">
-          <img src="shots/shot_04_lasnaad.jpg" alt="Macro van een lasnaad op het titanium frame">
-          <figcaption class="shot_brief">
-            <span class="shot_num">FOTO 04</span>
-            <span>Macro van een lasnaad, bijvoorbeeld bij de balhoofdbuis</span>
-            <span>Vierkant 1:1 · bestand: shots/shot_04_lasnaad.jpg</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
 
-    <!-- ══════════ GEOMETRIE (donker) ══════════ -->
-    <section class="geometrie" id="geometrie">
-      <div class="section_head">
-        <p class="eyebrow">GEOMETRIE</p>
-        <h2>Jouw maat komt van een bikefitter, niet uit een dropdown</h2>
-      </div>
-      <p class="geometrie_intro">We bouwen aan een netwerk van bikefitters in Nederland. Zij meten je op voordat je bestelt, en die meting bepaalt je maat en afbouw. De volledige geometrietabel staat hier zodra de eerste meetronde is afgerond.</p>
-      <table class="geo_table">
-        <caption class="visually_hidden">Geometrietabel per framemaat</caption>
-        <thead>
-          <tr><th scope="col">Maat</th><th scope="col">Stack</th><th scope="col">Reach</th><th scope="col">Zitbuishoek</th><th scope="col">Balhoofdhoek</th></tr>
-        </thead>
-        <tbody id="geo_body">
-          <!-- rijen komen uit data.js -->
-        </tbody>
-      </table>
-      <figure class="shot detail_shot">
-        <img src="shots/shot_05_detail.jpg" alt="Detail van de achtervork en dropout">
-        <figcaption class="shot_brief">
-          <span class="shot_num">FOTO 05</span>
-          <span>Detail van achtervork of dropout, schuin van achteren</span>
-          <span>Staand 4:5 · bestand: shots/shot_05_detail.jpg</span>
-        </figcaption>
-      </figure>
-    </section>
+        <div class="geo_grid">
+          <figure class="geo_fig">
+            <svg viewBox="-50 40 1056 680" role="img" aria-label="Schematisch zijaanzicht van een frame met stack, reach, zitbuishoek en balhoofdhoek aangegeven">
+              <!-- wielen en grond -->
+              <g class="g_ghost">
+                <circle cx="170" cy="437" r="211"/><circle cx="785" cy="437" r="211"/>
+                <path d="M-50 648H1006"/>
+                <path d="M332 183L303 88M262 84H352"/>
+                <circle cx="170" cy="437" r="14"/><circle cx="785" cy="437" r="14"/>
+              </g>
+              <!-- buizen -->
+              <g class="g_tube">
+                <path d="M692 236L785 437" class="g_fork"/>
+                <path d="M170 437L420 480M170 437L352 250" class="g_thin"/>
+                <path d="M420 480L332 183M338 203L666 154M420 480L681 200M659 133L686 216"/>
+              </g>
+              <!-- hulplijnen: de assen doorgetrokken tot de grond -->
+              <path class="g_axis" d="M420 480L470 648M686 216L826 648"/>
+              <!-- maten -->
+              <g class="g_dim">
+                <path d="M420 480V133H659"/>
+                <path d="M410 480H430M659 123V143"/>
+                <path d="M400 648A70 70 0 0 1 450 581"/>
+                <path d="M756 648A70 70 0 0 1 804 581"/>
+              </g>
+              <circle class="g_dot" cx="420" cy="480" r="9"/><circle class="g_dot" cx="659" cy="133" r="9"/>
+              <g class="g_label">
+                <text x="540" y="112" text-anchor="middle">Reach</text>
+                <text x="436" y="312">Stack</text>
+                <text x="430" y="697" text-anchor="middle">Zitbuishoek</text>
+                <text x="796" y="697" text-anchor="middle">Balhoofdhoek</text>
+              </g>
+            </svg>
+            <figcaption>Schematisch, niet op maat</figcaption>
+          </figure>
 
-    <!-- ══════════ CONFIGURATOR ══════════ -->
-    <section class="configurator" id="configurator">
-      <div class="section_head">
-        <p class="eyebrow">STEL JE FIETS SAMEN</p>
-        <h2>Kies jouw opbouw</h2>
-      </div>
-      <p class="config_intro">Elk frame wordt gebouwd met de onderdelen die passen bij jouw gebruik. Selecteer hieronder jouw voorkeur. De meerprijs, het gewicht en de CO2 impact van elke keuze staan er direct bij. CO2 cijfers zijn indicatief op basis van industrie data. Eigen meting volgt.</p>
-      <p class="config_intro config_intro_intake">De configurator geeft de richting aan. De definitieve specificatie bespreken en leggen we altijd samen vast tijdens het intakegesprek, zodat de fiets exact aansluit op jouw verwachtingen.</p>
-      <div class="config_accordion" id="config_accordion">
-        <!-- gegenereerd via JS vanuit data.js -->
-      </div>
-      <div class="config_explain" id="config_explain">
-        <!-- vaste onderdelen als korte toelichting, uit data.js -->
-      </div>
-    </section>
-
-    <!-- ══════════ PRIJS ══════════ -->
-    <section class="prijs" id="prijs">
-      <div class="prijs_cards">
-        <div class="prijs_card">
-          <p class="prijs_label">Startprijs complete fiets</p>
-          <p class="prijs_value" data-key="prijs">€4.999</p>
-          <p class="prijs_sub">Basisopbouw: Shimano 105 Di2, aluminium wielset, carbon geïntegreerd stuur en een Selle Italia zadel. Meerprijs per keuze staat in de configurator hierboven.</p>
+          <dl class="geo_terms">
+            <div><dt>Stack</dt><dd>De hoogte van de trapas tot de bovenkant van het balhoofd.</dd></div>
+            <div><dt>Reach</dt><dd>De horizontale afstand tussen diezelfde twee punten.</dd></div>
+            <div><dt>Zitbuishoek</dt><dd>De hoek van de zitbuis met de grond. Bepaalt hoe je boven de trappers zit.</dd></div>
+            <div><dt>Balhoofdhoek</dt><dd>De hoek van het balhoofd met de grond. Bepaalt hoe direct de fiets stuurt.</dd></div>
+          </dl>
         </div>
-        <div class="prijs_card">
-          <p class="prijs_label">Levertijd</p>
-          <p class="prijs_value" data-key="levertijd">wordt nog bepaald</p>
+
+        <!-- site.js zet hier een echte tabel zodra data.js echte waarden heeft -->
+        <div class="geo_sizes" id="geo_sizes">
+          <ul id="geo_maten" aria-label="Framematen"><li>S</li><li>M</li><li>L</li><li>XL</li></ul>
+          <p>De volledige geometrietabel staat hier zodra de eerste meetronde is afgerond.</p>
         </div>
       </div>
-      <p class="prijs_incl">Bij elke fiets meegeleverd: een complete poetsset om het titanium in topconditie te houden.</p>
-      <p class="prijs_note">Serieuze interesse? Laat je gegevens achter, dan hoor je de prijs als eerste.</p>
     </section>
 
-    <!-- ══════════ CONTACT ══════════ -->
-    <section class="contact" id="contact">
-      <div class="section_head">
-        <p class="eyebrow">AANVRAGEN</p>
-        <h2>Begin met een gesprek</h2>
-      </div>
-      <p class="contact_intro">Geen winkelmandje. Je laat je gegevens achter, wij nemen contact op en plannen een meting met een bikefitter bij jou in de buurt.</p>
-      <form id="enquiry_form" method="POST">
-        <div class="form_row">
-          <div class="field">
-            <label for="f_naam">Naam</label>
-            <input id="f_naam" name="naam" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="f_mail">Mailadres</label>
-            <input id="f_mail" name="mailadres" type="email" autocomplete="email" required>
+<section class="c-sectie" id="configurator" aria-labelledby="c_kop">
+  <div class="c-wrap">
+
+    <header class="c-intro">
+      <h2 id="c_kop">Kies jouw opbouw</h2>
+      <p>Elk frame wordt gebouwd met de onderdelen die passen bij jouw gebruik. Selecteer hieronder jouw voorkeur. De meerprijs, het gewicht en de CO2-impact van elke keuze staan er direct bij. CO2-cijfers zijn indicatief op basis van industriedata. Eigen meting volgt.</p>
+      <p>De configurator geeft de richting aan. De definitieve specificatie bespreken en leggen we altijd samen vast tijdens het intakegesprek, zodat de fiets exact aansluit op jouw verwachtingen.</p>
+    </header>
+
+    <div class="c-raster">
+
+      <!-- Links: de getekende fiets en het totaal -->
+      <div class="c-links">
+        <div class="c-tegel is-foto">
+          <!-- js/config.js vervangt de foto door de getekende fiets -->
+          <div class="c-fiets" id="c_fiets">
+            <img src="img/road.webp" alt="De fiets in road opzet, zijaanzicht" width="1900" height="1311" loading="lazy">
           </div>
         </div>
-        <fieldset class="field">
-          <legend>Waar ga je vooral rijden?</legend>
-          <div class="radio_row">
-            <label class="radio"><input type="radio" name="opzet" value="road" required><span>Road</span></label>
-            <label class="radio"><input type="radio" name="opzet" value="gravel"><span>Gravel</span></label>
-            <label class="radio"><input type="radio" name="opzet" value="beide"><span>Beide</span></label>
+
+        <div class="c-totaal" id="c_totaal">
+          <p class="c-keuze" data-c="keuze"></p>
+          <dl class="c-cijfers">
+            <div class="c-prijs"><dt>Totaal vanaf</dt><dd><span data-c="prijs">€4.999</span> <small>indicatief</small></dd></div>
+            <div><dt>Gewicht</dt><dd><span data-c="gewicht">8,20 kg</span> <small>indicatief</small></dd></div>
+            <div><dt>CO2</dt><dd><span data-c="co2">75 kg</span> <small>indicatief</small></dd></div>
+          </dl>
+          <div class="c-acties">
+            <a class="c-knop" href="#contact" data-c-aanvraag>Vraag deze opbouw aan</a>
+            <button class="c-tekstknop" type="button" id="c_opnieuw" hidden>Begin opnieuw</button>
+          </div>
+          <!-- Rustige samenvatting voor schermlezers, een keer per wijziging -->
+          <p class="c-sr" id="c_live" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- Rechts: de keuzes. Groepenset en wielset komen uit js/data.js -->
+      <div class="c-keuzes" id="c_keuzes">
+        <fieldset class="c-groep">
+          <legend>Road of gravel</legend>
+          <div class="c-wissel">
+            <label for="c_mode_road"><input type="radio" id="c_mode_road" name="c_mode" value="road" checked><span>Road</span></label>
+            <label for="c_mode_gravel"><input type="radio" id="c_mode_gravel" name="c_mode" value="gravel"><span>Gravel</span></label>
           </div>
         </fieldset>
-        <div class="field">
-          <label for="f_bericht">Vertel kort over jezelf en je huidige fiets <span class="optional">(optioneel)</span></label>
-          <textarea id="f_bericht" name="bericht" rows="4"></textarea>
+        <div id="c_categorieen">
+          <noscript><p>Zonder JavaScript kun je hier geen onderdelen kiezen. Mail je wensen naar info@mylastbike.com.</p></noscript>
         </div>
-        <div class="button_row">
-          <button class="cta" type="submit">Verstuur aanvraag</button>
-          <button class="cta cta_alt" type="button" id="updates_btn">Houd me op de hoogte</button>
+      </div>
+
+    </div>
+
+    <div class="c-vast" id="c_vast" hidden>
+      <h3>Dit stemmen we samen af</h3>
+      <div class="c-vast-rij" id="c_vast_rij"></div>
+    </div>
+
+  </div>
+
+  <!-- Balk onderin: alleen zichtbaar als het totaal hierboven uit beeld is -->
+  <div class="c-balk" id="c_balk" role="region" aria-label="Totaal van jouw opbouw">
+    <div class="c-balk-in">
+      <p><span class="c-balk-label">Totaal vanaf, indicatief</span> <strong data-c="prijs">€4.999</strong></p>
+      <a class="c-knop" href="#contact" data-c-aanvraag>Vraag deze opbouw aan</a>
+    </div>
+  </div>
+</section>
+
+    <!-- ───── Prijs ───── -->
+    <section class="prijs dark" id="prijs" aria-labelledby="prijs_kop">
+      <div class="wrap prijs_grid">
+        <div class="prijs_text">
+          <h2 class="prijs_label" id="prijs_kop">Startprijs complete fiets</h2>
+          <p class="prijs_value" data-key="prijs">vanaf €4.999</p>
+          <dl class="prijs_rows">
+            <div><dt>Basisopbouw</dt><dd>Shimano 105 Di2, aluminium wielset, carbon geïntegreerd stuur en een Selle Italia zadel. Meerprijs per keuze staat in de <a href="#configurator">configurator</a> hierboven.</dd></div>
+            <div><dt>Levertijd</dt><dd data-key="levertijd">wordt nog bepaald</dd></div>
+            <div><dt>Meegeleverd</dt><dd>Bij elke fiets een complete poetsset om het titanium in topconditie te houden.</dd></div>
+          </dl>
+          <p class="prijs_note">De fiets op de foto's heeft carbon wielen. Die zijn een optie.</p>
+          <p class="prijs_ask">Serieuze interesse? Laat je gegevens achter, dan hoor je de definitieve prijs als eerste.</p>
+          <a class="btn" href="#contact">Vraag het frame aan</a>
         </div>
-        <p class="form_status" id="form_status" role="status" aria-live="polite"></p>
-      </form>
+        <div class="prijs_photo">
+          <img data-settle src="img/boven.webp" width="1000" height="1333" loading="lazy" alt="De fiets van achteren en van boven gezien, met zadel, stuur en titanium achtervork">
+        </div>
+      </div>
     </section>
+
+<section class="k-sectie" id="contact" aria-labelledby="k_kop">
+  <div class="c-wrap">
+
+    <header class="k-intro">
+      <h2 id="k_kop">Begin met een gesprek</h2>
+      <p>Geen winkelmandje. Je laat je gegevens achter, wij nemen contact op en plannen een meting met een bikefitter bij jou in de buurt.</p>
+    </header>
+
+    <form class="k-form" id="enquiry_form" method="post" novalidate>
+
+      <div class="k-velden">
+        <div class="k-rij">
+          <div class="k-veld">
+            <label for="f_naam">Naam</label>
+            <input id="f_naam" name="naam" type="text" autocomplete="name" required aria-describedby="f_naam_fout">
+            <p class="k-fout" id="f_naam_fout"></p>
+          </div>
+          <div class="k-veld">
+            <label for="f_mail">Mailadres</label>
+            <input id="f_mail" name="mailadres" type="email" autocomplete="email" inputmode="email" required aria-describedby="f_mail_fout">
+            <p class="k-fout" id="f_mail_fout"></p>
+          </div>
+        </div>
+
+        <fieldset class="k-veld" id="f_opzet" role="radiogroup" aria-required="true" aria-describedby="f_opzet_fout">
+          <legend>Waar ga je vooral rijden?</legend>
+          <div class="k-opzet">
+            <label for="f_opzet_road"><input type="radio" id="f_opzet_road" name="opzet" value="road" required><span>Road</span></label>
+            <label for="f_opzet_gravel"><input type="radio" id="f_opzet_gravel" name="opzet" value="gravel"><span>Gravel</span></label>
+            <label for="f_opzet_beide"><input type="radio" id="f_opzet_beide" name="opzet" value="beide"><span>Beide</span></label>
+          </div>
+          <p class="k-fout" id="f_opzet_fout"></p>
+        </fieldset>
+
+        <div class="k-veld">
+          <label for="f_bericht">Vertel kort over jezelf en je huidige fiets <span class="k-optioneel">(optioneel)</span></label>
+          <textarea id="f_bericht" name="bericht" rows="5"></textarea>
+        </div>
+      </div>
+
+      <!-- Samenvatting van de configurator, gaat als tekst mee in het bericht -->
+      <aside class="k-kaart" aria-labelledby="k_kaart_kop">
+        <h3 id="k_kaart_kop">Jouw opbouw</h3>
+        <dl id="k_onderdelen"></dl>
+        <dl class="k-totaal">
+          <div><dt>Totaal vanaf <small>indicatief</small></dt><dd data-c="prijs">€4.999</dd></div>
+          <div><dt>Gewicht <small>indicatief</small></dt><dd data-c="gewicht">8,20 kg</dd></div>
+          <div><dt>CO2 <small>indicatief</small></dt><dd data-c="co2">75 kg</dd></div>
+        </dl>
+        <label class="k-vink" for="f_opbouw"><input type="checkbox" id="f_opbouw" name="opbouw" value="ja"><span>Stuur mijn opbouw mee</span></label>
+        <a class="c-tekstknop" href="#configurator">Opbouw aanpassen</a>
+      </aside>
+
+      <div class="k-verzend">
+        <div class="k-knoppen">
+          <button class="c-knop" type="submit" id="verstuur_btn">Verstuur aanvraag</button>
+          <button class="c-knop c-knop-licht" type="button" id="updates_btn">Houd me op de hoogte</button>
+        </div>
+        <p class="k-status" id="form_status" role="status" aria-live="polite"></p>
+        <noscript><p>Zonder JavaScript werkt dit formulier niet. Mail ons op info@mylastbike.com.</p></noscript>
+      </div>
+
+    </form>
+  </div>
+</section>
 
   </main>
 
-  <div class="config_bar" id="config_bar" role="region" aria-label="Opbouw samenvatting">
-    <div class="config_bar_specs">
-      <div class="config_bar_item">
-        <span class="config_bar_label">Gewicht</span>
-        <span class="config_bar_value" id="bar_weight">8,40&thinsp;kg</span>
+  <!-- ───── Footer ───── -->
+  <footer class="footer dark">
+    <div class="wrap footer_grid">
+      <div>
+        <p class="footer_name">My Last Bike</p>
+        <p><a href="mailto:info@mylastbike.com" data-key-href="mailadres" data-key="mailadres">info@mylastbike.com</a></p>
       </div>
-      <div class="config_bar_sep" aria-hidden="true"></div>
-      <div class="config_bar_item">
-        <span class="config_bar_label">CO2 indicatief</span>
-        <span class="config_bar_value" id="bar_co2">75,0&thinsp;kg</span>
-      </div>
-      <div class="config_bar_sep" aria-hidden="true"></div>
-      <div class="config_bar_item">
-        <span class="config_bar_label">Meerprijs opties</span>
-        <span class="config_bar_value" id="bar_price">basisopbouw</span>
-      </div>
+      <nav class="footer_links" aria-label="Voettekst">
+        <a href="#fiets">De fiets</a>
+        <a href="#materiaal">Materiaal</a>
+        <a href="#geometrie">Geometrie</a>
+        <a href="#configurator">Samenstellen</a>
+        <a href="#prijs">Prijs</a>
+        <a href="#contact">Aanvragen</a>
+      </nav>
+      <p class="footer_note">Geassembleerd in Nederland · KvK volgt</p>
     </div>
-    <a class="cta config_bar_cta" href="#contact" id="bar_cta">Vraag deze opbouw aan</a>
-  </div>
-
-  <footer class="site_footer">
-    <p class="wordmark">MY LAST BIKE</p>
-    <p><a href="mailto:info@mylastbike.com" data-key-href="mailadres" data-key="mailadres">info@mylastbike.com</a></p>
-    <p class="footer_note">Geassembleerd in Nederland · KvK volgt</p>
   </footer>
 
-  <script src="data.js?v=20260820"></script>
-  <script src="main.js?v=20260820"></script>
+  <script src="js/data.js?v=20261225"></script>
+  <script src="js/bike.js?v=20261225"></script>
+  <script src="js/config.js?v=20261225"></script>
+  <script src="js/site.js?v=20261225"></script>
 </body>
 </html>

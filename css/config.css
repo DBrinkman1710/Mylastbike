@@ -1,0 +1,158 @@
+/* MY LAST BIKE: configurator (c-) en contactformulier (k-). Kleuren en maten uit tokens.css. */
+
+/* ───── Gedeeld ───── */
+.c-sectie,.k-sectie{padding-block:var(--band);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5}
+.c-sectie{background:var(--white)}
+.k-sectie{background:var(--mist)}
+.c-wrap{max-width:var(--wide);margin-inline:auto;box-sizing:content-box;padding-inline:var(--gut)}
+.c-wrap *,.c-balk *{box-sizing:border-box;min-width:0}
+:where(.c-sectie,.k-sectie) :where(p,dl,dd,h2,h3,h4,fieldset){margin:0}
+.c-sectie fieldset,.k-sectie fieldset{border:0;padding:0}
+/* h2 komt uit site.css, zodat alle koppen gelijk zijn */
+.c-sectie dt,.k-sectie dt{font-weight:400}
+.c-sectie h3,.k-sectie h3,.c-groep legend{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.012em}
+.c-sectie small,.k-sectie small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--ink-2)}
+.c-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.c-knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border:1px solid var(--accent);border-radius:var(--pill);background:var(--accent);color:var(--white);font:600 17px/1.2 var(--font);text-align:center;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease)}
+.c-knop:hover{background:#4358e0;border-color:#4358e0}
+.c-knop:active{transform:scale(.97)}
+.c-knop-licht,.c-knop-licht:hover{background:transparent;border-color:var(--accent);color:var(--accent)}
+.c-knop-licht:hover{background:var(--white)}
+.c-knop[aria-disabled=true]{opacity:.55;cursor:default}
+.c-tekstknop{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:400 17px/1.3 var(--font);text-decoration:none;cursor:pointer}
+.c-tekstknop:hover{text-decoration:underline;text-underline-offset:4px}
+.c-tekstknop[hidden]{display:none}
+.c-knop:focus-visible,.c-tekstknop:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* ───── Kop en intro ───── */
+.c-intro{display:grid;gap:20px 48px;margin-bottom:clamp(36px,5vw,64px)}
+.c-intro p{max-width:62ch;color:var(--ink-2)}
+
+/* ───── Twee kolommen ───── */
+.c-raster{display:grid;gap:40px}
+.c-tegel{display:grid;place-items:center;padding:20px 16px;border-radius:var(--r);background:radial-gradient(90% 80% at 50% 38%,var(--night-2),var(--black));overflow:hidden}
+.c-tegel.is-foto{padding:0;background:var(--black)}
+.c-tegel.is-foto .c-fiets{max-width:none}
+.c-fiets{width:100%;max-width:460px}
+.c-fiets img{display:block;width:100%;height:auto}
+.c-fiets svg{display:block;max-width:100%}
+
+.c-totaal{position:relative;padding-top:24px}
+.c-keuze{color:var(--ink-2)}
+.c-cijfers{display:grid;grid-template-columns:repeat(2,auto) 1fr;gap:16px 40px;align-items:end;margin-top:14px}
+.c-cijfers dt{font-size:15px;color:var(--ink-2)}
+.c-cijfers dd{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.012em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-cijfers .c-prijs{grid-column:1/-1}
+.c-prijs dd{font-size:clamp(40px,4.4vw,52px);line-height:1.05;letter-spacing:-.025em}
+.c-acties{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:24px}
+
+/* ───── Keuzes ───── */
+.c-groep legend{padding:0;margin-bottom:14px}
+#c_categorieen .c-groep{margin-top:40px}
+.c-uitleg{margin:-8px 0 14px;font-size:15px;color:var(--ink-2)}
+
+/* Road of gravel */
+.c-wissel{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:var(--pill);background:var(--mist)}
+.c-wissel label{position:relative;display:block;cursor:pointer}
+.c-wissel input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-wissel span{display:grid;place-items:center;min-height:44px;border-radius:var(--pill);color:var(--ink-2);font-weight:600}
+.c-wissel input:checked+span{background:var(--white);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.c-wissel input:focus-visible+span{outline:3px solid var(--accent);outline-offset:1px}
+
+/* Optiekaarten: echte radio's met de kaart als label */
+.c-opties{display:grid;gap:12px}
+.c-optie{position:relative;display:block;cursor:pointer}
+.c-optie input{position:absolute;top:21px;right:20px;z-index:1;appearance:none;width:22px;height:22px;margin:0;border:1.5px solid var(--ti-3);border-radius:50%;background:var(--white);cursor:pointer;scroll-margin-block:110px 130px}
+.c-optie input:checked{border:7px solid var(--accent)}
+.c-optie input:focus-visible{outline:none}
+.c-vlak{display:block;padding:20px 60px 18px 20px;border-radius:var(--r);background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.c-optie:hover .c-vlak{box-shadow:inset 0 0 0 1px var(--ti-3)}
+.c-optie input:checked+.c-vlak{box-shadow:inset 0 0 0 2px var(--accent)}
+.c-optie input:focus-visible+.c-vlak{outline:3px solid var(--accent);outline-offset:3px}
+.c-naam{display:block;font-size:19px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.c-omschrijving{display:block;margin-top:4px;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.c-verschil{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:12px;margin-right:-40px;font-size:15px;color:var(--ink)}
+.c-verschil b{font-weight:600}
+
+/* ───── Vaste onderdelen ───── */
+.c-vast{margin-top:clamp(56px,7vw,96px);padding-top:32px;border-top:1px solid var(--line)}
+.c-vast-rij{display:grid;gap:24px;margin-top:24px}
+.c-vast h4{margin:0 0 6px;font-size:17px;font-weight:600}
+.c-vast-rij p{max-width:52ch;color:var(--ink-2)}
+
+/* ───── Balk onderin ───── */
+.c-balk{position:fixed;inset:auto 0 0;z-index:40;border-top:1px solid var(--line);background:rgb(255 255 255/.84);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);color:var(--ink);font-family:var(--font);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.c-balk.is-zichtbaar{opacity:1;visibility:visible;transition:opacity .25s,visibility 0s}
+.c-balk-in{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:var(--wide);margin-inline:auto;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));box-sizing:content-box}
+.c-balk p{margin:0;line-height:1.25}
+.c-balk-label{display:block;font-size:13px;color:var(--ink-2)}
+.c-balk strong{font-size:20px;font-weight:600;letter-spacing:-.012em;font-variant-numeric:tabular-nums}
+.c-balk .c-knop{flex:none;white-space:nowrap;min-height:44px;padding:8px 18px;font-size:16px}
+
+/* ───── Contact ───── */
+.k-intro{display:grid;gap:16px;margin-bottom:clamp(32px,4vw,52px)}
+.k-intro p{max-width:58ch;color:var(--ink-2);font-size:19px}
+.k-form{display:grid;gap:32px}
+.k-velden{display:grid;gap:24px;align-content:start}
+.k-rij{display:grid;gap:24px}
+.k-veld label,.k-veld legend{display:block;padding:0;margin-bottom:8px;font-weight:600;font-size:16px}
+.k-optioneel{font-weight:400;color:var(--ink-2)}
+.k-veld :is(input:not([type=radio]),textarea){display:block;width:100%;min-height:50px;padding:12px 16px;border:1px solid var(--ti-3);border-radius:12px;background:var(--white);color:var(--ink);font:400 17px/1.4 var(--font);appearance:none}
+.k-veld textarea{min-height:132px;resize:vertical}
+.k-veld :is(input,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.k-veld [aria-invalid=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.k-fout{padding-top:8px;font-size:15px;font-weight:600;line-height:1.35}
+.k-fout:empty{display:none}
+
+.k-opzet{display:flex;flex-wrap:wrap;gap:10px}
+.k-opzet label{position:relative;margin:0;cursor:pointer}
+.k-opzet input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.k-opzet span{display:grid;place-items:center;min-height:46px;padding:8px 22px;border-radius:var(--pill);background:var(--white);box-shadow:inset 0 0 0 1px var(--ti-3);font-weight:400;font-size:17px}
+.k-opzet input:checked+span{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent);font-weight:600}
+.k-opzet input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+
+.k-kaart{align-self:start;padding:24px;border-radius:var(--r);background:var(--white)}
+.k-kaart dl{margin-top:12px}
+.k-kaart dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding-block:8px}
+.k-kaart dt{color:var(--ink-2)}
+.k-kaart dd{margin-left:auto;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.k-kaart .k-totaal{padding-top:12px;border-top:1px solid var(--line)}
+.k-vink{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:12px;cursor:pointer}
+.k-vink input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--accent);cursor:pointer}
+.k-vink input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.k-knoppen{display:flex;flex-wrap:wrap;gap:12px}
+.k-status{padding-top:16px;max-width:58ch;font-weight:600}
+.k-status:empty{display:none}
+.k-status a{color:var(--accent)}
+
+/* ───── Breder scherm ───── */
+@media(max-width:479px){
+  .k-knoppen .c-knop{width:100%}
+  .c-totaal .c-knop{width:100%}
+  .c-balk .c-knop{padding-inline:16px;font-size:15px}
+  #k_onderdelen>div{display:block}
+  #k_onderdelen dd{margin:0;text-align:left}
+}
+@media(min-width:640px){
+  .k-rij{grid-template-columns:1fr 1fr}
+  .c-vast-rij{grid-template-columns:repeat(3,1fr);gap:40px}
+}
+@media(min-width:900px){
+  .c-intro{grid-template-columns:1fr 1fr}
+  .c-intro h2{grid-column:1/-1}
+  .c-raster{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,5vw,72px);align-items:start}
+  .c-links{position:sticky;top:76px}
+  /* de fiets krimpt mee op lage schermen, zodat het totaal in beeld blijft */
+  .c-tegel{padding:32px 24px}
+  .c-tegel.is-foto .c-fiets{max-width:min(100%,calc((100vh - 400px)*1.45))}
+  .c-fiets{max-width:min(100%,calc((100vh - 460px)*1.55));min-width:260px}
+  .c-cijfers{grid-template-columns:1fr auto auto}
+  .c-cijfers .c-prijs{grid-column:auto}
+  .k-form{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(36px,5vw,72px)}
+  .k-kaart{grid-column:2;grid-row:1/span 2;padding:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .c-knop,.c-balk,.c-balk.is-zichtbaar{transition:none}
+}

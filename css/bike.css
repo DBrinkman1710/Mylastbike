@@ -1,0 +1,125 @@
+/* MY LAST BIKE: fietsmodel (b-) en scrollscene (st-) */
+
+/* ---------- Fietsmodel ---------- */
+.b-bike{
+  width:100%;
+  /* 105: zwart. Andere groepen passen alleen deze kleuren en een paar details aan. */
+  --b-blad1:#565b61; --b-blad2:#25272a; --b-blad3:#141517;
+  --b-arm1:#8a9097; --b-arm2:#3f4348; --b-arm3:#232528; --b-arm4:#141517; --b-arm5:#3a3e42;
+  --b-der1:#6c7177; --b-der2:#34373b;
+}
+.b-svg{display:block; width:100%; height:auto; overflow:visible}
+
+/* Road en gravel, carbon en aluminium, details per groep: allemaal overvloeien met dekking */
+.b-road,.b-gravel,.b-carbon,.b-alu,.b-grx,.b-accu,.b-kabel{opacity:0}
+.b-bike[data-mode="road"] .b-road,
+.b-bike[data-mode="gravel"] .b-gravel,
+.b-bike[data-wielset="carbon"] .b-carbon,
+.b-bike[data-wielset="alu"] .b-alu,
+.b-bike[data-groepenset="grx"] .b-grx,
+.b-bike[data-groepenset="super_record"] .b-accu,
+.b-bike[data-groepenset="centaur"] .b-kabel{opacity:1}
+.b-bike[data-mode="gravel"] .b-rit{transform:translateY(-11px)}   /* hogere band, zelfde grondlijn */
+.b-klaar .b-road,.b-klaar .b-gravel,.b-klaar .b-carbon,.b-klaar .b-alu,
+.b-klaar .b-grx,.b-klaar .b-accu,.b-klaar .b-kabel{transition:opacity .55s var(--ease)}
+.b-klaar .b-rit{transition:transform .55s var(--ease)}
+
+/* Groepenset: zichtbaar verschil, geen specificatie */
+.b-bike[data-groepenset="centaur"]{
+  --b-blad1:#d5d7d9; --b-blad2:#8f9396; --b-blad3:#63676a;
+  --b-arm1:#ffffff; --b-arm2:#d3d5d7; --b-arm3:#a9adb0; --b-arm4:#7b7f82; --b-arm5:#c2c5c7;
+  --b-der1:#d9dbdd; --b-der2:#8d9194;
+}
+.b-bike[data-groepenset="grx"]{
+  --b-blad1:#4a4c4e; --b-blad2:#303234; --b-blad3:#222425;
+  --b-arm1:#7f8387; --b-arm2:#55585b; --b-arm3:#3f4245; --b-arm4:#2b2d2f; --b-arm5:#4b4e51;
+}
+.b-bike[data-groepenset="ultegra"]{
+  --b-blad1:#8c939b; --b-blad2:#41464c; --b-blad3:#23262a;
+  --b-arm1:#c0c7cf; --b-arm2:#737a82; --b-arm3:#444a51; --b-arm4:#272b2f; --b-arm5:#626970;
+  --b-der1:#99a0a8; --b-der2:#4d535a;
+}
+.b-bike[data-groepenset="super_record"]{
+  --b-blad1:#3f4246; --b-blad2:#1a1b1d; --b-blad3:#0c0d0e;
+  --b-arm1:#d3d7db; --b-arm2:#2b2d30; --b-arm3:#131415; --b-arm4:#090a0a; --b-arm5:#6d7277;
+}
+
+/* Vloer: lichte gloed alleen op donker, daar zou een schaduw anders wegvallen */
+.b-bike[data-grond="light"] .b-gloed{display:none}
+.b-bike[data-grond="dark"] .b-schaduw{display:none}
+
+/* ---------- Scrollscene: hero, uit elkaar, gravel erop ---------- */
+/* Basis, zonder JS of bij minder beweging: hero met fiets, de stappen als lijst, daaronder de gravelfiets. */
+.st-scene{
+  position:relative; display:grid; grid-template-columns:minmax(0,58fr) minmax(0,42fr); align-items:center;
+  padding-bottom:var(--band);
+  background:radial-gradient(ellipse 60vw 40vw at 28vw 26vw,#7d8083 0,#55585b 26%,#2c2e30 54%,#0d0d0e 84%,#000 100%);
+}
+html:not(.js) .st-scene{background:var(--black)}      /* de foto heeft zelf al een zwarte rand */
+.st-stage{display:contents}
+.st-bike{grid-area:1/1; padding:var(--band) 0 clamp(40px,5vw,72px) 2vw}
+.st-scene .hero_text{grid-area:1/2}
+.st-steps,.st-end{grid-column:1/-1; width:min(100% - 2*var(--gut),var(--wide)); margin-inline:auto}
+.st-steps{list-style:none; padding:0; margin-top:clamp(40px,5vw,72px); display:grid; gap:32px; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.st-step h2{font-size:clamp(24px,2.2vw,30px); line-height:1.12; letter-spacing:-.022em}
+.st-step p{margin-top:10px; line-height:1.5; color:var(--on-dark-2); text-wrap:pretty}
+.st-step b{display:inline-block; font-weight:inherit}      /* elke zin blijft heel */
+.st-end{margin-top:clamp(40px,5vw,72px); max-width:1000px}
+.st-photo{width:100%}
+.st-light,.st-labels{display:none}
+
+/* Met beweging: een lange sectie met een vast podium. De herotekst scrolt gewoon mee met de pagina. */
+.st-live{display:block; height:540vh; padding:0; background:var(--black)}
+@supports (height:1svh){.st-live{height:540svh}}
+.st-live .st-stage{
+  position:sticky; top:var(--nav); display:block; height:calc(100vh - var(--nav)); overflow:hidden; overflow:clip;
+}
+@supports (height:1svh){.st-live .st-stage{height:calc(100svh - var(--nav))}}
+.st-live .st-bike{position:absolute; inset:0; padding:0; pointer-events:none}
+.st-live .st-bike .b-svg{position:absolute; inset:0; width:100%; height:100%}
+.st-live .st-end{display:none}
+
+/* studiolicht dat met de fiets meereist */
+.st-live .st-light{
+  display:block; position:absolute; left:-85vw; top:-62vw; width:170vw; height:124vw; will-change:transform,opacity; pointer-events:none;
+  background:radial-gradient(closest-side,#808386 0,#66696c 17%,#45474a 34%,#26282a 54%,#101112 74%,rgba(0,0,0,0) 100%);
+}
+
+.st-live .hero_text{
+  position:absolute; z-index:3; right:0; top:0; width:39vw; height:calc(100vh - var(--nav));
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+}
+@supports (height:1svh){.st-live .hero_text{height:calc(100svh - var(--nav))}}
+
+/* bijschriften: eigen strook boven de fiets */
+.st-live .st-steps{
+  position:absolute; z-index:2; inset:0 0 auto; width:auto; margin:0; gap:0; grid-template-columns:minmax(0,1fr); pointer-events:none;
+  padding:clamp(20px,4.4vh,52px) var(--gut) clamp(8px,1.6vh,18px); text-align:center;
+}
+.st-live .st-step{grid-area:1/1; justify-self:center; will-change:opacity,transform}
+.st-live .st-step h2{font-size:clamp(30px,min(4.4vw,7.4vh),68px); line-height:1.04; letter-spacing:-.036em}
+.st-live .st-step p{margin-top:clamp(6px,1.2vh,12px); font-size:clamp(17px,1.4vw,21px); color:var(--on-dark); text-wrap:balance}
+.st-live .st-alleen-lijst{display:none}      /* in beeld zeggen de labels al genoeg */
+
+/* labels bij de losse onderdelen */
+.st-live .st-labels{display:block; position:absolute; inset:0; z-index:2; opacity:0; pointer-events:none}
+.st-labels p{position:absolute; left:0; top:0; white-space:nowrap; font-size:15px; line-height:1.3; color:#d3d6d9}
+.st-labels strong{display:block; font-weight:600; color:var(--white)}
+.st-lines{position:absolute; inset:0; width:100%; height:100%}
+.st-lines path{fill:none; stroke:#c9cdd1; stroke-width:1}
+.st-labels[data-opbouw="staand"] p{font-size:13px; line-height:1.2}
+.st-labels[data-opbouw="staand"] [data-label="frame"] strong{white-space:normal; width:min-content; margin-inline:auto}
+.st-labels[data-opbouw="staand"] [data-label="zadel"] span,
+.st-labels.is-klein span{display:none}
+
+@media (max-width:820px){
+  .st-scene{display:block; background:var(--black)}
+  .st-bike{padding:24px 3vw 40px}
+  .st-live{padding:0}
+  .st-live .st-bike{padding:0}
+  .st-live .hero_text{width:100%; height:auto; display:block}
+  .st-live .st-light{left:-130vw; top:-95vw; width:260vw; height:190vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .b-klaar *{transition:none !important}
+}
