@@ -691,7 +691,8 @@
 
   /* Drie soorten:
      vol   = de hele scene, ook op telefoons en liggend
-     kalm  = bij minder beweging: zelfde verhaal, maar de standen wisselen alleen met een korte vervaging
+     kalm  = als de bezoeker op "Animatie uit" drukt: de standen wisselen alleen met een korte vervaging.
+             Die knop verschijnt bij wie op zijn toestel minder beweging heeft gekozen
      vast  = gewone lijst: te laag scherm, of als er iets misgaat */
   function startScene() {
     const sectie = document.getElementById('top'), doek = sectie && sectie.querySelector('.st-bike');
@@ -718,7 +719,20 @@
     let soort = '', s = 0, doel = 0, vorigeTijd = 0, raf = 0, weg = 1, plakt = 0, mode = 'road', opbouw = 'liggend', begin = 0, eind = 0, houding = {}, slotFiets = null, stuk = false;
     let lagen = null, nieuw = null, lagenZoom = null, stand = -1;
 
-    const kiesSoort = () => stuk || innerHeight < 220 ? 'vast' : rustig.matches ? 'kalm' : 'vol';
+    const kiesSoort = () => stuk || innerHeight < 220 ? 'vast' : rustig.matches && uitgezet ? 'kalm' : 'vol';
+
+    // Knop voor bezoekers die minder beweging willen. De keuze blijft bewaard.
+    let uitgezet = false;
+    try { uitgezet = localStorage.getItem('mlb-animatie') === 'uit'; } catch (e) { /* geen opslag */ }
+    const knop = document.createElement('button');
+    knop.type = 'button'; knop.className = 'st-knop';
+    podium.appendChild(knop);
+    function zetKnop() { knop.hidden = !rustig.matches || soort === 'vast'; knop.textContent = uitgezet ? 'Animatie aan' : 'Animatie uit'; }
+    knop.addEventListener('click', () => {
+      uitgezet = !uitgezet;
+      try { localStorage.setItem('mlb-animatie', uitgezet ? 'uit' : 'aan'); } catch (e) { /* geen opslag */ }
+      kiesVeilig();
+    });
 
     // Camera zo zetten dat een uitsnede precies in een stuk scherm past
     function pas(vak, x, y, b, h, max) {
@@ -780,7 +794,7 @@
         lagen = dit; nieuw = null; stand = -1;
         toon(s);
         doek.classList.add('st-bitmap');
-      }).catch(() => { if (nieuw === dit) { dit.stop(); nieuw = null; } });
+      }).catch(e => { laatsteFout = 'plaatjes: ' + (e && e.message || e); if (nieuw === dit) { dit.stop(); nieuw = null; } });
     }
     function ruimLagen() {
       if (nieuw) nieuw.stop();
@@ -892,12 +906,13 @@
       return boven > innerHeight || -boven > weg + innerHeight;      // buiten beeld
     }
 
+    let laatsteFout = '';
     // Gaat er iets mis, dan nooit een dode pagina: terug naar de gewone versie
     function veilig(f) {
       return function (a) {
         try { f(a); } catch (e) {
           if (stuk) return;
-          stuk = true;
+          stuk = true; laatsteFout = String(e && e.message || e);
           if (window.console) console.error(e);
           try { kies(); } catch (e2) { sectie.classList.remove('st-live', 'st-kalm'); }
         }
@@ -939,6 +954,7 @@
         meet(); leesScroll(); s = doel; toon(s);
         zorgVoorLagen();
       }
+      zetKnop();
       maat = meetMaat();
     }
     const kiesVeilig = veilig(kies);
@@ -956,6 +972,17 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(naLetters);
     if (window.ResizeObserver) new ResizeObserver(() => { if (Math.abs(heroTekst.offsetHeight - tekstHoogte) > 1 && soort !== 'vast') naLetters(); }).observe(heroTekst);
     kiesVeilig();
+
+    // mylastbike.com/?test toont onderin wat dit toestel met de scene doet, handig bij een melding
+    if (/[?&]test\b/.test(location.search)) {
+      const t = document.createElement('p');
+      t.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;margin:0;padding:8px 12px;background:#fff;color:#000;font:13px/1.4 system-ui;overflow-wrap:anywhere';
+      document.body.appendChild(t);
+      setInterval(() => {
+        t.textContent = 'versie 20261225c | scene: ' + soort + (sectie.classList.contains('st-live') ? '' : ' (uit)') + ' | stand ' + Math.round(s * 100) + '% | tekening: ' + (lagen ? 'plaatjes' : 'svg') +
+          ' | minder beweging: ' + (rustig.matches ? 'aan' : 'uit') + ' | ' + innerWidth + 'x' + innerHeight + ' | fout: ' + (laatsteFout || 'geen') + ' | ' + navigator.userAgent;
+      }, 300);
+    }
   }
 
   function begin() {
