@@ -689,10 +689,8 @@
     }
   };
 
-  /* Drie soorten:
+  /* Twee soorten:
      vol   = de hele scene, ook op telefoons en liggend
-     kalm  = als de bezoeker op "Animatie uit" drukt: de standen wisselen alleen met een korte vervaging.
-             Die knop verschijnt bij wie op zijn toestel minder beweging heeft gekozen
      vast  = gewone lijst: te laag scherm, of als er iets misgaat */
   function startScene() {
     const sectie = document.getElementById('top'), doek = sectie && sectie.querySelector('.st-bike');
@@ -719,20 +717,7 @@
     let soort = '', s = 0, doel = 0, vorigeTijd = 0, raf = 0, weg = 1, plakt = 0, mode = 'road', opbouw = 'liggend', begin = 0, eind = 0, houding = {}, slotFiets = null, stuk = false;
     let lagen = null, nieuw = null, lagenZoom = null, stand = -1;
 
-    const kiesSoort = () => stuk || innerHeight < 220 ? 'vast' : rustig.matches && uitgezet ? 'kalm' : 'vol';
-
-    // Knop voor bezoekers die minder beweging willen. De keuze blijft bewaard.
-    let uitgezet = false;
-    try { uitgezet = localStorage.getItem('mlb-animatie') === 'uit'; } catch (e) { /* geen opslag */ }
-    const knop = document.createElement('button');
-    knop.type = 'button'; knop.className = 'st-knop';
-    podium.appendChild(knop);
-    function zetKnop() { knop.hidden = !rustig.matches || soort === 'vast'; knop.textContent = uitgezet ? 'Animatie aan' : 'Animatie uit'; }
-    knop.addEventListener('click', () => {
-      uitgezet = !uitgezet;
-      try { localStorage.setItem('mlb-animatie', uitgezet ? 'uit' : 'aan'); } catch (e) { /* geen opslag */ }
-      kiesVeilig();
-    });
+    const kiesSoort = () => stuk || innerHeight < 220 ? 'vast' : 'vol';
 
     // Camera zo zetten dat een uitsnede precies in een stuk scherm past
     function pas(vak, x, y, b, h, max) {
@@ -873,32 +858,7 @@
       labelVak.style.opacity = (zacht(deel(v, LABELS[0], LABELS[1])) * (1 - zacht(deel(v, LABELS[2], LABELS[3])))).toFixed(3);
     }
 
-    // De kalme versie: vijf stilstaande beelden, met een korte vervaging ertussen
-    function toonKalm(v) {
-      const grens = [begin + .02, .29, .54, .71], nu = grens.filter(g => v >= g).length;
-      const dichtbij = Math.min.apply(null, grens.map(g => Math.abs(v - g))), dek = zacht(clamp(dichtbij / .016, 0, 1));
-      const c = [houding.hero, houding.midden, houding.uiteen, houding.frame, houding.midden][nu];
-      if (nu !== stand) {
-        stand = nu;
-        const sc = lagen || fiets.scene, los = nu === 2, kaal = nu === 3;
-        zetMode(nu > 2 ? 'gravel' : 'road');
-        sc.lift(nu > 2 ? -LIFT : 0);
-        sc.cam(c); sc.draai(0);
-        ONDERDELEN.forEach(k => {
-          const d = DEEL[k], E = opbouw === 'staand' && d.staand || d.uit;
-          sc.plaats(k, los ? E[0] : 0, los ? E[1] : 0, los ? d.s : 1, kaal ? 0 : 1);
-        });
-        if (lagen) lagen.plaats('frame', 0, 0, 1, 1);
-        sc.kettingDicht(1);
-        sc.vloer(0, los || kaal ? 0 : 1, 0, los || kaal ? 0 : 1, los || kaal ? 0 : 1);
-        if (lagen) lagen.teken();
-        zetLicht(houding.midden, .7);
-      }
-      doek.style.opacity = dek.toFixed(3);
-      stappen.forEach((el, i) => { el.style.opacity = i + 1 === nu ? dek.toFixed(3) : 0; el.style.transform = ''; });
-      labelVak.style.opacity = nu === 2 ? dek.toFixed(3) : 0;
-    }
-    const toon = v => soort === 'kalm' ? toonKalm(v) : toonVol(v);
+    const toon = toonVol;
 
     function leesScroll() {
       const boven = sectie.getBoundingClientRect().top - plakt;
@@ -914,7 +874,7 @@
           if (stuk) return;
           stuk = true; laatsteFout = String(e && e.message || e);
           if (window.console) console.error(e);
-          try { kies(); } catch (e2) { sectie.classList.remove('st-live', 'st-kalm'); }
+          try { kies(); } catch (e2) { sectie.classList.remove('st-live'); }
         }
       };
     }
@@ -923,7 +883,7 @@
       raf = 0;
       const dt = Math.min(64, Math.max(0, nu - (vorigeTijd || nu - 16))) / 1000;
       vorigeTijd = nu;
-      if (leesScroll() || soort === 'kalm') s = doel;    // buiten beeld: meteen de juiste stand
+      if (leesScroll()) s = doel;    // buiten beeld: meteen de juiste stand
       s += (doel - s) * (1 - Math.exp(-dt * 10));        // klein beetje naijlen, voelt rustiger
       if (Math.abs(doel - s) < .0002) s = doel;
       toon(s);
@@ -939,7 +899,6 @@
       vorigeTijd = 0; stand = -1;
       soort = kiesSoort();
       sectie.classList.toggle('st-live', soort !== 'vast');
-      sectie.classList.toggle('st-kalm', soort === 'kalm');
       doek.style.opacity = '';
       if (soort === 'vast') {
         // hero met complete fiets, de stappen als lijst, daaronder de complete gravelfiets
@@ -954,7 +913,6 @@
         meet(); leesScroll(); s = doel; toon(s);
         zorgVoorLagen();
       }
-      zetKnop();
       maat = meetMaat();
     }
     const kiesVeilig = veilig(kies);
@@ -979,7 +937,7 @@
       t.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;margin:0;padding:8px 12px;background:#fff;color:#000;font:13px/1.4 system-ui;overflow-wrap:anywhere';
       document.body.appendChild(t);
       setInterval(() => {
-        t.textContent = 'versie 20261225c | scene: ' + soort + (sectie.classList.contains('st-live') ? '' : ' (uit)') + ' | stand ' + Math.round(s * 100) + '% | tekening: ' + (lagen ? 'plaatjes' : 'svg') +
+        t.textContent = 'versie 20261225d | scene: ' + soort + (sectie.classList.contains('st-live') ? '' : ' (uit)') + ' | stand ' + Math.round(s * 100) + '% | tekening: ' + (lagen ? 'plaatjes' : 'svg') +
           ' | minder beweging: ' + (rustig.matches ? 'aan' : 'uit') + ' | ' + innerWidth + 'x' + innerHeight + ' | fout: ' + (laatsteFout || 'geen') + ' | ' + navigator.userAgent;
       }, 300);
     }

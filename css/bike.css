@@ -85,8 +85,6 @@ html:not(.js) .st-scene{background:var(--black)}      /* de foto heeft zelf al e
 .st-bitmap .b-svg{visibility:hidden}
 
 /* minder beweging: zelfde verhaal, korter en zonder reizen */
-.st-kalm{height:420vh}
-@supports (height:1svh){.st-kalm{height:420svh}}
 
 /* studiolicht dat met de fiets meereist */
 .st-live .st-light{
@@ -158,6 +156,3 @@ html:not(.js) .st-scene{background:var(--black)}      /* de foto heeft zelf al e
   .st-scene,.st-scene *,.b-klaar *{transition:none !important}
 }
 
-/* Knop om de animatie uit te zetten, alleen zichtbaar als het toestel om minder beweging vraagt */
-.st-knop{position:absolute; right:var(--gut); bottom:14px; z-index:4; min-height:44px; padding:0 18px; border:1px solid var(--line-dark); border-radius:var(--pill); background:var(--night); color:var(--on-dark); font:500 15px/1 var(--font); cursor:pointer}
-.st-knop[hidden],section:not(.st-live) .st-knop{display:none}
