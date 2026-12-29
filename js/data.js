@@ -6,8 +6,8 @@
 window.SITE_DATA = {
 
   // Prijs en levering
-  prijs: "vanaf €4.999",
-  basis_prijs: 4999,          // zelfde bedrag als getal, voor het totaal in de configurator
+  prijs: "vanaf €5.499",
+  basis_prijs: 5499,          // zelfde bedrag als getal, voor het totaal in de configurator
   levertijd: "wordt nog bepaald",
 
   // CO2 en duurzaamheid
