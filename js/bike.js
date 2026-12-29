@@ -515,7 +515,7 @@
     verrearm: [[560, 690, 748, 732]], frame: [[366, 346, 724, 716], [334, 184, 1138, 756]], rem: [[418, 594, 482, 652]],
     vork: [[1160, 564, 1224, 636], [1052, 250, 1258, 674]], achterwiel: [[60, 342, 672, 954]], voorwiel: [[928, 342, 1540, 954]],
     cassette: [[306, 588, 426, 708]], ketting: [[316, 600, 560, 806], [560, 616, 822, 806]], pen: [[412, 26, 654, 388]],
-    cockpit: [[1010, 90, 1366, 288]], derailleur: [[314, 650, 468, 814]], voorder: [[624, 566, 716, 678]],
+    cockpit: [[1010, 90, 1366, 288]], derailleur: [[288, 600, 468, 814]], voorder: [[624, 566, 716, 678]],
     crank: [[634, 622, 816, 804]], arm: [[694, 682, 894, 742]]
   };
 
@@ -557,7 +557,7 @@
     function laag(k, g, vak, o) {
       const kopie = g.cloneNode(true);
       ['transform', 'style', 'mask'].forEach(a => kopie.removeAttribute(a));
-      [].forEach.call(kopie.querySelectorAll('.b-alu,.b-grx,.b-accu,.b-kabel' + (o.mode ? ',' + (o.mode === 'road' ? '.b-gravel' : '.b-road') : '')), e => e.remove());
+      [].forEach.call(kopie.querySelectorAll('.b-alu,.b-grx,.b-accu' + (o.mode ? ',' + (o.mode === 'road' ? '.b-gravel' : '.b-road') : '')), e => e.remove());
       [].forEach.call(kopie.querySelectorAll('.b-ketting'), e => e.removeAttribute('mask'));
       [].forEach.call(kopie.querySelectorAll('.b-rot'), e => e.removeAttribute('transform'));
       if (o.kies) o.kies(kopie);
@@ -658,11 +658,11 @@
      s     = iets dichterbij of verder weg
      t     = eigen stukje van [uit elkaar, weg, terug] */
   const DEEL = {
-    voorwiel:   { uit: [390, 0], staand: [-64, 640], weg: [1500, 0], s: 1, t: [[0, .62], [0, .62], [.30, .66]] },
-    achterwiel: { uit: [-470, 0], staand: [164, 640], weg: [-1500, 0], s: 1, t: [[.05, .67], [.05, .67], [.36, .72]] },
+    voorwiel:   { uit: [390, 0], staand: [-64, 790], weg: [1500, 0], s: 1, t: [[0, .62], [0, .62], [.30, .66]] },
+    achterwiel: { uit: [-470, 0], staand: [164, 790], weg: [-1500, 0], s: 1, t: [[.05, .67], [.05, .67], [.36, .72]] },
     ketting:    { uit: [40, 165], weg: [-1500, 60], s: 1, t: [[.1, .7], [.12, .76], [.8, 1]] },
     cassette:   { uit: [-95, 0], weg: [-1400, 0], vanaf: [-70, 0], s: 1.03, t: [[.16, .72], [.1, .72], [.6, .8]] },
-    derailleur: { uit: [-108, 130], weg: [-1400, 60], vanaf: [-60, 120], s: 1.05, t: [[.2, .76], [.16, .78], [.66, .86]] },
+    derailleur: { uit: [-108, 130], staand: [-90, 130], weg: [-1400, 60], vanaf: [-60, 120], s: 1.05, t: [[.2, .76], [.16, .78], [.66, .86]] },
     rem:        { uit: [25, -35], weg: [-1300, 0], vanaf: [30, -40], s: 1, t: [[.2, .76], [0, .5], [.7, .86]] },
     voorder:    { uit: [-70, -60], weg: [-1300, -20], vanaf: [-60, -50], s: 1.05, t: [[.24, .8], [.02, .54], [.7, .88]] },
     arm:        { uit: [355, 130], weg: [1400, 60], vanaf: [110, 120], s: 1.08, t: [[.22, .8], [.12, .76], [.58, .8]] },
@@ -673,19 +673,22 @@
     vork:       { uit: [45, 143], weg: [1400, 60], s: 1.02, t: [[.4, 1], [.26, .92], [.04, .36]] }
   };
   // Uitsneden in tekeneenheden: [links, boven, rechts, onder]
-  const VAK = { fiets: [56, 22, 1544, 962], liggend: [-404, -118, 1924, 972], staand: [206, -122, 1494, 1588], frame: [340, 180, 1140, 762], terug: [56, -180, 1544, 962] };
-  /* Labels in het uiteengenomen beeld: p = tekstpunt, kant = welke zijde van de tekst daar ligt, lijn = dunne aanwijslijn */
+  const VAK = { fiets: [56, 22, 1544, 962], liggend: [-404, -118, 1924, 1064], staand: [206, -122, 1494, 1876], frame: [340, 180, 1140, 762], terug: [56, -180, 1544, 962] };
+  /* Labels in het uiteengenomen beeld: p = tekstpunt, lijn = dunne aanwijslijn, mag een knik hebben
+     kant = welke zijde van de tekst op p ligt: l(inks), r(echts), m(idden), o(nder) of b(oven) */
   const LABEL = {
     liggend: {
       cockpit: { p: [1404, -15], kant: 'l', lijn: [[1328, -15], [1392, -15]] },
       zadel: { p: [302, -92], kant: 'r', lijn: [[314, -92], [374, -92]] },
-      frame: { p: [474, 400], kant: 'r', lijn: [[486, 400], [556, 400]] },
-      groep: { p: [650, 870], kant: 'm' },
-      wiel: { p: [1624, 268], kant: 'm', lijn: [[1624, 304], [1624, 346]] }
+      frame: { p: [808, 212], kant: 'o', lijn: [[808, 222], [808, 259]] },
+      serie: { p: [474, 262], kant: 'r', lijn: [[486, 262], [520, 262], [634, 440]] },
+      groep: { p: [650, 976], kant: 'b' },
+      wiel: { p: [1624, 294], kant: 'o', lijn: [[1624, 304], [1624, 346]] }
     },
     staand: {
-      cockpit: { p: [1186, -92], kant: 'm' }, zadel: { p: [626, -78], kant: 'l' }, frame: { p: [778, 408], kant: 'm' },
-      groep: { p: [650, 870], kant: 'm' }, wiel: { p: [850, 1052], kant: 'm' }
+      cockpit: { p: [1186, -92], kant: 'm' }, zadel: { p: [626, -78], kant: 'l' }, frame: { p: [796, 400], kant: 'm' },
+      serie: { p: [510, 285], kant: 'r', lijn: [[522, 285], [545, 285], [636, 450]] },
+      groep: { p: [850, 976], kant: 'b' }, wiel: { p: [850, 1740], kant: 'b' }
     }
   };
 
@@ -740,8 +743,7 @@
         houding.hero = pas(VAK.fiets, B * .035, ht, B * .93, rest);
       } else houding.hero = pas(VAK.fiets, B * .012, H * .04, heroTekst.offsetLeft - B * .02, H * .93);
       eind = naast ? .795 : TEKST[3][0];      // liggend rolt het achterwiel eerst langs het bijschrift
-      const los = naast ? VAK.liggend.slice(0, 3).concat(1064) : VAK.liggend;      // ruimte voor een label onder de ketting
-      LABEL.liggend.groep.p[1] = naast ? 1018 : 870;
+      const los = naast ? VAK.liggend.slice(0, 3).concat(1120) : VAK.liggend;      // kleine tekening: het label onder de ketting vraagt meer ruimte
       const a = pas(los, x0, T, breed, hoog), b = pas(VAK.staand, x0, T, breed, hoog);
       opbouw = b.z > a.z ? 'staand' : 'liggend';
       houding.uiteen = opbouw === 'staand' ? b : a;
@@ -754,12 +756,13 @@
       const h = houding.uiteen, px = p => [h.x + (p[0] - h.vx) * h.z, h.y + (p[1] - h.vy) * h.z];
       let d = '';
       labelVak.dataset.opbouw = opbouw;
-      labelVak.classList.toggle('is-klein', h.z < .28);
+      labelVak.classList.toggle('is-klein', h.z < .27);
+      labelVak.classList.toggle('is-mini', h.z < .17);
       labels.forEach(el => {
         const l = LABEL[opbouw][el.dataset.label], p = px(l.p);
-        el.style.transform = 'translate(' + n1(p[0]) + 'px,' + n1(p[1]) + 'px) translate(' + { l: '0', m: '-50%', r: '-100%' }[l.kant] + ',-50%)';
-        el.style.textAlign = { l: 'left', m: 'center', r: 'right' }[l.kant];
-        if (l.lijn) d += 'M' + px(l.lijn[0]).map(n1).join(' ') + 'L' + px(l.lijn[1]).map(n1).join(' ');
+        el.style.transform = 'translate(' + n1(p[0]) + 'px,' + n1(p[1]) + 'px) translate(' + ({ l: '0', r: '-100%' }[l.kant] || '-50%') + ',' + ({ o: '-100%', b: '0' }[l.kant] || '-50%') + ')';
+        el.style.textAlign = { l: 'left', r: 'right' }[l.kant] || 'center';
+        if (l.lijn) d += 'M' + l.lijn.map(p => px(p).map(n1).join(' ')).join('L');
       });
       lijnen.setAttribute('d', d || 'M0 0');
     }
@@ -937,7 +940,7 @@
       t.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;margin:0;padding:8px 12px;background:#fff;color:#000;font:13px/1.4 system-ui;overflow-wrap:anywhere';
       document.body.appendChild(t);
       setInterval(() => {
-        t.textContent = 'versie 20261229a | scene: ' + soort + (sectie.classList.contains('st-live') ? '' : ' (uit)') + ' | stand ' + Math.round(s * 100) + '% | tekening: ' + (lagen ? 'plaatjes' : 'svg') +
+        t.textContent = 'versie 20261229c | scene: ' + soort + (sectie.classList.contains('st-live') ? '' : ' (uit)') + ' | stand ' + Math.round(s * 100) + '% | tekening: ' + (lagen ? 'plaatjes' : 'svg') +
           ' | minder beweging: ' + (rustig.matches ? 'aan' : 'uit') + ' | ' + innerWidth + 'x' + innerHeight + ' | fout: ' + (laatsteFout || 'geen') + ' | ' + navigator.userAgent;
       }, 300);
     }
