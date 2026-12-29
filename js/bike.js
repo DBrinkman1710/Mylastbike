@@ -940,7 +940,7 @@
       t.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;margin:0;padding:8px 12px;background:#fff;color:#000;font:13px/1.4 system-ui;overflow-wrap:anywhere';
       document.body.appendChild(t);
       setInterval(() => {
-        t.textContent = 'versie 20261229c | scene: ' + soort + (sectie.classList.contains('st-live') ? '' : ' (uit)') + ' | stand ' + Math.round(s * 100) + '% | tekening: ' + (lagen ? 'plaatjes' : 'svg') +
+        t.textContent = 'versie 20261229d | scene: ' + soort + (sectie.classList.contains('st-live') ? '' : ' (uit)') + ' | stand ' + Math.round(s * 100) + '% | tekening: ' + (lagen ? 'plaatjes' : 'svg') +
           ' | minder beweging: ' + (rustig.matches ? 'aan' : 'uit') + ' | ' + innerWidth + 'x' + innerHeight + ' | fout: ' + (laatsteFout || 'geen') + ' | ' + navigator.userAgent;
       }, 300);
     }

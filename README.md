@@ -4,7 +4,7 @@ Eén lange pagina, statisch, geen build stap. Open `index.html` in de browser en
 
 ## Cijfers aanpassen (prijs, levertijd)
 
-Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy opnieuw, klaar. Zet bij een nieuwe prijs ook het getal `basis_prijs` goed, daar rekent de configurator mee. `extra_set_prijs` is de prijs van een tweede wielset. Zolang die op `null` staat, toont de site "prijs op aanvraag".
+Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy opnieuw, klaar. Zet bij een nieuwe prijs ook het getal `basis_prijs` goed, daar rekent de configurator mee. Per wielset staat `prijs_delta` (meerprijs op de fiets) en `extra_prijs` (prijs als extra set). Zet `extra_prijs` op `null` voor "prijs op aanvraag".
 
 ## Opbouw
 

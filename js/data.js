@@ -40,18 +40,18 @@ window.SITE_DATA = {
   // Prijzen zijn indicatief.
   configurator: {
     groepenset: "Shimano 105, mechanisch, 2x12",
-    extra_set_prijs: null,      // prijs van een tweede, derde of vierde set. null = op aanvraag
     categorieen: [
       {
         id: "wielset",
         naam: "Wielset",
         meervoud: true,          // meer dan een set tegelijk mag, minstens een blijft altijd staan
-        uitleg: "Kies één set of meer. Wil je alleen carbon, zet aluminium dan uit. Een extra set komt boven op de prijs.",
+        uitleg: "Kies één set of meer. Wil je alleen carbon, zet aluminium dan uit. Een extra set is compleet met banden, cassette en remschijven.",
+        // prijs_delta: meerprijs als deze set op de fiets zit. extra_prijs: prijs als extra set (null = op aanvraag)
         opties: [
-          { id: "alu_road", wiel: "alu", mode: "road", naam: "Aluminium road", omschrijving: "DT Swiss GR 1600 Spline 25 met wegbanden.", prijs_delta: 0, standaard: true },
-          { id: "alu_gravel", wiel: "alu", mode: "gravel", naam: "Aluminium gravel", omschrijving: "DT Swiss GR 1600 Spline 25 met gravelbanden.", prijs_delta: 0 },
-          { id: "carbon_road", wiel: "carbon", mode: "road", naam: "Carbon road", omschrijving: "Scope R4.A, 45 mm hoog, met wegbanden.", prijs_delta: 1000 },
-          { id: "carbon_gravel", wiel: "carbon", mode: "gravel", naam: "Carbon gravel", omschrijving: "Scope R4.A, 45 mm hoog, met gravelbanden.", prijs_delta: 1000 }
+          { id: "alu_road", wiel: "alu", mode: "road", naam: "Aluminium road", omschrijving: "DT Swiss GR 1600 Spline 25 met wegbanden.", prijs_delta: 0, extra_prijs: 695, standaard: true },
+          { id: "alu_gravel", wiel: "alu", mode: "gravel", naam: "Aluminium gravel", omschrijving: "DT Swiss GR 1600 Spline 25 met gravelbanden.", prijs_delta: 0, extra_prijs: 695 },
+          { id: "carbon_road", wiel: "carbon", mode: "road", naam: "Carbon road", omschrijving: "Scope R4.A, 45 mm hoog, met wegbanden.", prijs_delta: 1000, extra_prijs: 1695 },
+          { id: "carbon_gravel", wiel: "carbon", mode: "gravel", naam: "Carbon gravel", omschrijving: "Scope R4.A, 45 mm hoog, met gravelbanden.", prijs_delta: 1000, extra_prijs: 1695 }
         ]
       }
     ],
