@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-  <link rel="stylesheet" href="css/tokens.css?v=20261225d">
-  <link rel="stylesheet" href="css/site.css?v=20261225d">
-  <link rel="stylesheet" href="css/bike.css?v=20261225d">
-  <link rel="stylesheet" href="css/config.css?v=20261225d">
+  <link rel="stylesheet" href="css/tokens.css?v=20261229a">
+  <link rel="stylesheet" href="css/site.css?v=20261229a">
+  <link rel="stylesheet" href="css/bike.css?v=20261229a">
+  <link rel="stylesheet" href="css/config.css?v=20261229a">
   <!-- Zonder JavaScript blijft het menu gewoon open staan -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -50,7 +50,7 @@
 <section class="st-scene dark" id="top">
   <div class="hero_text">
     <h1>Je laatste<br>fiets.</h1>
-    <p class="hero_sub">Eén titanium frame dat racefiets en gravelbike is. Gebouwd om elke fiets na deze overbodig te maken.</p>
+    <p class="hero_sub">Eén titanium frame dat racefiets en gravelbike is. Gebouwd om te houden, te onderhouden en mee door te rijden.</p>
     <div class="actions">
       <a class="btn" href="#contact">Vraag het frame aan</a>
       <a class="more" href="#configurator">Stel je fiets samen</a>
@@ -90,8 +90,8 @@
         <p>Titanium roest niet en heeft geen lak nodig.</p>
       </li>
       <li class="st-step">
-        <h2>Andere wielset erin en je staat op gravel.</h2>
-        <p>Het frame heeft bandenruimte <span data-key="bandenruimte_gravel">tot 45 mm</span>.</p>
+        <h2>Andere banden of een tweede wielset, en je staat op gravel.</h2>
+        <p>Het frame is <span data-key="bandenruimte_gravel">ontworpen voor banden tot 45 mm</span>.</p>
       </li>
     </ul>
 
@@ -109,7 +109,7 @@
       </div>
       <div class="echt_text">
         <h2 id="echt_kop">Titanium is tijdloos.</h2>
-        <p>Het roest niet, vermoeit nauwelijks en heeft geen lak nodig. Een goed gebouwd frame overleeft de componenten die erop zitten, en ziet ze meerdere keren vervangen worden.</p>
+        <p>Het roest niet en heeft geen lak nodig. Slijtdelen zoals ketting, banden en remblokken vervang je. Het frame blijft de basis.</p>
       </div>
     </section>
 
@@ -137,14 +137,14 @@
         </div>
         <div class="stage_photos">
           <img data-photo="road" src="img/road.webp" width="1900" height="1311" loading="lazy" alt="De fiets in road opzet, zijaanzicht, met zwart stuurlint en gladde banden">
-          <img data-photo="gravel" src="img/gravel.webp" width="1900" height="1311" loading="lazy" aria-hidden="true" alt="De fiets in gravel opzet, zijaanzicht, met cognackleurig stuurlint en gravelbanden">
+          <img data-photo="gravel" src="img/gravel.webp" width="1900" height="1311" loading="lazy" aria-hidden="true" alt="De fiets met cognackleurig stuurlint, zijaanzicht">
         </div>
       </div>
 
       <dl class="wrap specs">
         <div><dt>Opzet</dt><dd data-mode-field="opzet">Snel op asfalt, lange trainingen, wedstrijden</dd></div>
-        <div><dt>Wissel</dt><dd data-mode-field="wissel">Andere wielset erin en je staat op gravel</dd></div>
-        <div><dt>Bandenruimte</dt><dd data-mode-field="bandenruimte">tot 45 mm</dd></div>
+        <div><dt>Wissel</dt><dd data-mode-field="wissel">Andere banden of een tweede wielset, en je staat op gravel</dd></div>
+        <div><dt>Bandenruimte</dt><dd data-mode-field="bandenruimte">ontworpen voor banden tot 45 mm</dd></div>
         <div><dt>Legering</dt><dd data-key="legering">3Al/2.5V titanium</dd></div>
         <div><dt>Framegewicht</dt><dd data-key="framegewicht">volgt na weging</dd></div>
       </dl>
@@ -232,7 +232,7 @@
 
     <header class="c-intro">
       <h2 id="c_kop">Kies jouw opbouw</h2>
-      <p>Elk frame wordt gebouwd met de onderdelen die passen bij jouw gebruik. Selecteer hieronder jouw voorkeur. De meerprijs, het gewicht en de CO2-impact van elke keuze staan er direct bij. CO2-cijfers zijn indicatief op basis van industriedata. Eigen meting volgt.</p>
+      <p>Elke fiets krijgt standaard een mechanische Shimano 105: eenvoudig, zonder accu en goed te onderhouden. Jij kiest de wielen. De meerprijs van carbon staat er direct bij.</p>
       <p>De configurator geeft de richting aan. De definitieve specificatie bespreken en leggen we altijd samen vast tijdens het intakegesprek, zodat de fiets exact aansluit op jouw verwachtingen.</p>
     </header>
 
@@ -250,9 +250,7 @@
         <div class="c-totaal" id="c_totaal">
           <p class="c-keuze" data-c="keuze"></p>
           <dl class="c-cijfers">
-            <div class="c-prijs"><dt>Totaal vanaf</dt><dd><span data-c="prijs">€4.999</span> <small>indicatief</small></dd></div>
-            <div><dt>Gewicht</dt><dd><span data-c="gewicht">8,20 kg</span> <small>indicatief</small></dd></div>
-            <div><dt>CO2</dt><dd><span data-c="co2">75 kg</span> <small>indicatief</small></dd></div>
+            <div class="c-prijs"><dt>Totaal vanaf</dt><dd><span data-c="prijs">€4.999</span> <small>indicatief</small> <small data-c="extra"></small></dd></div>
           </dl>
           <div class="c-acties">
             <a class="c-knop" href="#contact" data-c-aanvraag>Vraag deze opbouw aan</a>
@@ -263,15 +261,8 @@
         </div>
       </div>
 
-      <!-- Rechts: de keuzes. Groepenset en wielset komen uit js/data.js -->
+      <!-- Rechts: de keuzes. De wielsets komen uit js/data.js -->
       <div class="c-keuzes" id="c_keuzes">
-        <fieldset class="c-groep">
-          <legend>Road of gravel</legend>
-          <div class="c-wissel">
-            <label for="c_mode_road"><input type="radio" id="c_mode_road" name="c_mode" value="road" checked><span>Road</span></label>
-            <label for="c_mode_gravel"><input type="radio" id="c_mode_gravel" name="c_mode" value="gravel"><span>Gravel</span></label>
-          </div>
-        </fieldset>
         <div id="c_categorieen">
           <noscript><p>Zonder JavaScript kun je hier geen onderdelen kiezen. Mail je wensen naar info@mylastbike.com.</p></noscript>
         </div>
@@ -289,7 +280,7 @@
   <!-- Balk onderin: alleen zichtbaar als het totaal hierboven uit beeld is -->
   <div class="c-balk" id="c_balk" role="region" aria-label="Totaal van jouw opbouw">
     <div class="c-balk-in">
-      <p><span class="c-balk-label">Totaal vanaf, indicatief</span> <strong data-c="prijs">€4.999</strong></p>
+      <p><span class="c-balk-label">Totaal vanaf, indicatief</span> <strong data-c="prijs">€4.999</strong> <small data-c="extrakort"></small></p>
       <a class="c-knop" href="#contact" data-c-aanvraag>Vraag deze opbouw aan</a>
     </div>
   </div>
@@ -302,7 +293,7 @@
           <h2 class="prijs_label" id="prijs_kop">Startprijs complete fiets</h2>
           <p class="prijs_value" data-key="prijs">vanaf €4.999</p>
           <dl class="prijs_rows">
-            <div><dt>Basisopbouw</dt><dd>Shimano 105 Di2, aluminium wielset, carbon geïntegreerd stuur en een Selle Italia zadel. Meerprijs per keuze staat in de <a href="#configurator">configurator</a> hierboven.</dd></div>
+            <div><dt>Basisopbouw</dt><dd>Mechanische Shimano 105, aluminium wielset van DT Swiss, carbon geïntegreerd stuur en een Selle Italia zadel. Carbon wielen kies je in de <a href="#configurator">configurator</a> hierboven. Een andere groepenset kan op aanvraag.</dd></div>
             <div><dt>Levertijd</dt><dd data-key="levertijd">wordt nog bepaald</dd></div>
             <div><dt>Meegeleverd</dt><dd>Bij elke fiets een complete poetsset om het titanium in topconditie te houden.</dd></div>
           </dl>
@@ -365,9 +356,7 @@
         <h3 id="k_kaart_kop">Jouw opbouw</h3>
         <dl id="k_onderdelen"></dl>
         <dl class="k-totaal">
-          <div><dt>Totaal vanaf <small>indicatief</small></dt><dd data-c="prijs">€4.999</dd></div>
-          <div><dt>Gewicht <small>indicatief</small></dt><dd data-c="gewicht">8,20 kg</dd></div>
-          <div><dt>CO2 <small>indicatief</small></dt><dd data-c="co2">75 kg</dd></div>
+          <div><dt>Totaal vanaf <small>indicatief</small></dt><dd><span data-c="prijs">€4.999</span> <small data-c="extra"></small></dd></div>
         </dl>
         <label class="k-vink" for="f_opbouw"><input type="checkbox" id="f_opbouw" name="opbouw" value="ja"><span>Stuur mijn opbouw mee</span></label>
         <a class="c-tekstknop" href="#configurator">Opbouw aanpassen</a>
@@ -407,9 +396,9 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=20261225d"></script>
-  <script src="js/bike.js?v=20261225d"></script>
-  <script src="js/config.js?v=20261225d"></script>
-  <script src="js/site.js?v=20261225d"></script>
+  <script src="js/data.js?v=20261229a"></script>
+  <script src="js/bike.js?v=20261229a"></script>
+  <script src="js/config.js?v=20261229a"></script>
+  <script src="js/site.js?v=20261229a"></script>
 </body>
 </html>

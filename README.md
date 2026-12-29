@@ -2,9 +2,9 @@
 
 Eén lange pagina, statisch, geen build stap. Open `index.html` in de browser en hij werkt.
 
-## Cijfers aanpassen (prijs, levertijd, CO2)
+## Cijfers aanpassen (prijs, levertijd)
 
-Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy opnieuw, klaar. Zet bij een nieuwe prijs ook het getal `basis_prijs` goed, daar rekent de configurator mee.
+Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy opnieuw, klaar. Zet bij een nieuwe prijs ook het getal `basis_prijs` goed, daar rekent de configurator mee. `extra_set_prijs` is de prijs van een tweede wielset. Zolang die op `null` staat, toont de site "prijs op aanvraag".
 
 ## Opbouw
 

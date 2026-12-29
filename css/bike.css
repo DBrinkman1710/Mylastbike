@@ -18,7 +18,7 @@
 .b-bike[data-wielset="alu"] .b-alu,
 .b-bike[data-groepenset="grx"] .b-grx,
 .b-bike[data-groepenset="super_record"] .b-accu,
-.b-bike[data-groepenset="centaur"] .b-kabel{opacity:1}
+.b-bike[data-groepenset="s105"] .b-kabel{opacity:1}
 .b-bike[data-mode="gravel"] .b-rit{transform:translateY(-11px)}   /* hogere band, zelfde grondlijn */
 .b-klaar .b-road,.b-klaar .b-gravel,.b-klaar .b-carbon,.b-klaar .b-alu,
 .b-klaar .b-grx,.b-klaar .b-accu,.b-klaar .b-kabel{transition:opacity .55s var(--ease)}

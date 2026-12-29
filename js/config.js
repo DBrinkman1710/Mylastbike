@@ -22,55 +22,37 @@
     return n.toLocaleString("nl-NL", { minimumFractionDigits: min, maximumFractionDigits: max });
   }
   const toon = {
-    prijs: function (n) { return "€" + getal(Math.round(n), 0, 0); },
-    gewicht: function (g) { return getal(g / 1000, 2, 2) + " kg"; },
-    co2: function (kg) { return getal(kg, 0, 1) + " kg"; }
+    prijs: function (n) { return "€" + getal(Math.round(n), 0, 0); }
   };
-  function verschilGewicht(g) {
-    const a = Math.abs(g);
-    return (a >= 1000 ? getal(a / 1000, 1, 2) + " kg" : a + " g") + (g < 0 ? " lichter" : " zwaarder");
-  }
-  function verschilCo2(kg) {
-    return getal(Math.abs(kg), 1, 1) + " kg " + (kg < 0 ? "minder" : "meer") + " CO2";
-  }
 
   // ─── 2. De gekozen opbouw ───
   const cats = (C && C.categorieen) || [];
   const heeftConfig = !!(cats.length && $("c_categorieen"));
-  const standaard = { mode: "road" };
-  cats.forEach(function (cat) {
-    standaard[cat.id] = (cat.opties.find(function (o) { return o.standaard; }) || cat.opties[0]).id;
-  });
-  let keuze = Object.assign({}, standaard);
+  const W = cats[0];                      // de wielsets, de enige keuze
+  const standaard = { wielset: W ? [(W.opties.find(function (o) { return o.standaard; }) || W.opties[0]).id] : [] };
+  let keuze = { wielset: standaard.wielset.slice() };
+  let toonId = keuze.wielset[0];          // de set die op de tekening staat: de laatst gekozen
   let fiets = null;                       // het getekende model, als bike.js er is
 
-  function optie(cat) {
-    return cat.opties.find(function (o) { return o.id === keuze[cat.id]; }) || cat.opties[0];
-  }
-  function isGewijzigd() {
-    return Object.keys(standaard).some(function (k) { return keuze[k] !== standaard[k]; });
-  }
+  function gekozen() { return W.opties.filter(function (o) { return keuze.wielset.includes(o.id); }); }
+  function getoond() { return gekozen().find(function (o) { return o.id === toonId; }) || gekozen()[0]; }
+  function isGewijzigd() { return keuze.wielset.join() !== standaard.wielset.join(); }
   // Alleen bekende waarden overnemen, data.js kan intussen veranderd zijn
   function geldig(bron) {
-    const uit = Object.assign({}, standaard);
-    if (!bron || typeof bron !== "object") return uit;
-    if (bron.mode === "road" || bron.mode === "gravel") uit.mode = bron.mode;
-    cats.forEach(function (cat) {
-      if (cat.opties.some(function (o) { return o.id === bron[cat.id]; })) uit[cat.id] = bron[cat.id];
-    });
-    return uit;
+    let w = bron && bron.wielset;
+    if (typeof w === "string") w = [w + "_" + (bron.mode === "gravel" ? "gravel" : "road")];   // opslag van voor de wielkeuze
+    if (!Array.isArray(w)) w = [];
+    w = W.opties.map(function (o) { return o.id; }).filter(function (id) { return w.includes(id); });
+    return { wielset: w.length ? w : standaard.wielset.slice() };
   }
+  // Een set zit op de fiets: de duurste gekozen set. Elke volgende is extra, zodat het totaal nooit te laag lijkt.
   function totalen() {
-    const t = { prijs: Number(D.basis_prijs) || 0, gewicht: C.basis_gewicht_g, co2: C.basis_co2_kg };
-    cats.forEach(function (cat) {
-      const o = optie(cat);
-      t.prijs += o.prijs_delta;
-      t.gewicht += o.gewicht_delta_g;
-      t.co2 += o.co2_delta_kg;
-    });
-    t.co2 = Math.round(t.co2 * 10) / 10;
-    return t;
+    const g = gekozen(), extra = g.length - 1;
+    const eerste = Math.max.apply(null, g.map(function (o) { return o.prijs_delta; }));
+    const los = C.extra_set_prijs;
+    return { prijs: (Number(D.basis_prijs) || 0) + eerste + (los ? extra * los : 0), extra: los ? 0 : extra };
   }
+  function extraTekst(t) { return t.extra ? "plus " + t.extra + " extra wielset" + (t.extra > 1 ? "s" : "") + ", prijs op aanvraag" : ""; }
 
   // ─── 3. Totalen tonen, met een korte teller ───
   const stil = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -95,9 +77,7 @@
       const e = 1 - Math.pow(1 - p, 3);
       if (p === 1) { schrijf(doel); return; }
       schrijf({
-        prijs: van.prijs + (doel.prijs - van.prijs) * e,
-        gewicht: van.gewicht + (doel.gewicht - van.gewicht) * e,
-        co2: van.co2 + (doel.co2 - van.co2) * e
+        prijs: van.prijs + (doel.prijs - van.prijs) * e
       });
       frame = requestAnimationFrame(stap);
     })(begin);
@@ -109,24 +89,25 @@
     telNaar(t, direct);
 
     document.querySelectorAll('[data-c="keuze"]').forEach(function (el) {
-      el.textContent = cats.map(function (cat) {
-        return cat.id === "wielset" ? optie(cat).naam.toLowerCase() + " wielset" : optie(cat).naam;
-      }).join(", ");
+      el.textContent = [C.groepenset].concat(gekozen().map(function (o) { return o.naam; })).join(" · ");
     });
+    document.querySelectorAll('[data-c="extra"]').forEach(function (el) { el.textContent = extraTekst(t); });
+    document.querySelectorAll('[data-c="extrakort"]').forEach(function (el) { el.textContent = t.extra ? "+ " + t.extra + (t.extra > 1 ? " sets" : " set") : ""; });
     const lijst = $("k_onderdelen");
     if (lijst) {
-      lijst.innerHTML = cats.map(function (cat) {
-        return "<div><dt>" + esc(cat.naam) + "</dt><dd>" + esc(optie(cat).naam) + "</dd></div>";
+      lijst.innerHTML = [["Groepenset", C.groepenset], [W.naam, gekozen().map(function (o) { return o.naam; }).join(" + ")]].map(function (r) {
+        return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
       }).join("");
     }
     $("c_opnieuw").hidden = !isGewijzigd();
 
-    // Radio's gelijk zetten met de keuze
-    const m = $("c_mode_" + keuze.mode);
-    if (m) m.checked = true;
-    cats.forEach(function (cat) {
-      const r = $("c_" + cat.id + "_" + keuze[cat.id]);
-      if (r) r.checked = true;
+    // De duurste gekozen set zit op de fiets, de rest is extra
+    const g = gekozen(), opFiets = g.find(function (o) { return o.prijs_delta === Math.max.apply(null, g.map(function (x) { return x.prijs_delta; })); });
+    W.opties.forEach(function (o) {
+      const aan = keuze.wielset.includes(o.id), p = o.prijs_delta ? "+" + toon.prijs(o.prijs_delta) : "inbegrepen";
+      $("c_wielset_" + o.id).checked = aan;
+      $("c_wielset_" + o.id + "_v").textContent = o === opFiets ? p.charAt(0).toUpperCase() + p.slice(1)
+        : aan ? "Extra set, " + (C.extra_set_prijs ? "+" + toon.prijs(C.extra_set_prijs) : "prijs op aanvraag") : "Als enige set: " + p;
     });
 
     tekenFiets();
@@ -135,8 +116,7 @@
     clearTimeout(liveTimer);
     if (!direct) {
       liveTimer = setTimeout(function () {
-        $("c_live").textContent = "Totaal vanaf " + toon.prijs(t.prijs) + " indicatief, gewicht " +
-          toon.gewicht(t.gewicht) + " indicatief, CO2 " + toon.co2(t.co2) + " indicatief.";
+        $("c_live").textContent = "Totaal vanaf " + toon.prijs(t.prijs) + " indicatief" + (t.extra ? ", " + extraTekst(t) : "") + ".";
       }, 900);
     }
   }
@@ -145,17 +125,17 @@
   function tekenFiets() {
     if (fiets) {
       try {
-        fiets.setMode(keuze.mode);
-        cats.forEach(function (cat) { fiets.setOption(cat.id, keuze[cat.id]); });
+        fiets.setMode(getoond().mode);
+        fiets.setOption("wielset", getoond().wiel);
       } catch (e) { /* het model mag de configurator nooit stoppen */ }
       return;
     }
     // Zonder model: de foto van dezelfde opzet
     const img = document.querySelector("#c_fiets img");
-    const src = "img/" + keuze.mode + ".webp";
+    const src = "img/" + getoond().mode + ".webp";
     if (img && img.getAttribute("src") !== src) {
       img.src = src;
-      img.alt = "De fiets in " + keuze.mode + " opzet, zijaanzicht";
+      img.alt = "De fiets in " + getoond().mode + " opzet, zijaanzicht";
     }
   }
   function zetFiets() {
@@ -165,7 +145,7 @@
     try {
       plek.innerHTML = "";
       fiets = window.MLBBike.mount(plek, {
-        mode: keuze.mode, assembled: true, label: "Getekend model van jouw opbouw"
+        mode: getoond().mode, assembled: true, label: "Getekend model van jouw opbouw"
       });
       plek.parentElement.classList.remove("is-foto");
     } catch (e) {
@@ -178,10 +158,8 @@
   function kaart(cat, o) {
     const id = "c_" + cat.id + "_" + o.id;
     const v = ["<b>" + (o.prijs_delta ? (o.prijs_delta < 0 ? "−" : "+") + toon.prijs(Math.abs(o.prijs_delta)) : "Inbegrepen") + "</b>"];
-    if (o.gewicht_delta_g) v.push("<span>" + verschilGewicht(o.gewicht_delta_g) + "</span>");
-    if (o.co2_delta_kg) v.push("<span>" + verschilCo2(o.co2_delta_kg) + "</span>");
     return '<label class="c-optie" for="' + id + '">' +
-      '<input type="radio" id="' + id + '" name="c_' + cat.id + '" value="' + esc(o.id) + '"' +
+      '<input type="' + (cat.meervoud ? "checkbox" : "radio") + '" id="' + id + '" name="c_' + cat.id + '" value="' + esc(o.id) + '"' +
         ' aria-labelledby="' + id + '_n" aria-describedby="' + id + "_o " + id + '_v">' +
       '<span class="c-vlak">' +
         '<span class="c-naam" id="' + id + '_n">' + esc(o.naam) + "</span>" +
@@ -195,20 +173,22 @@
       else localStorage.removeItem(BEWAAR);
     } catch (e) { /* geen opslag: dan niet */ }
   }
-  function kies(veld, waarde) {
-    keuze[veld] = waarde;
+  function kies(id, aan) {
+    const w = keuze.wielset.filter(function (x) { return x !== id; });
+    if (aan) { w.push(id); toonId = id; }
+    if (w.length) keuze = geldig({ wielset: w });      // de laatste set kan er niet af
     bewaar();
     werkBij();
-    if (veld === "mode") vulOpzet(true);
+    vulOpzet(true);
     zetVink(true);
   }
 
   function startConfigurator() {
     try { keuze = geldig(JSON.parse(localStorage.getItem(BEWAAR))); } catch (e) { /* standaard blijft staan */ }
 
-    $("c_categorieen").innerHTML = cats.map(function (cat, i) {
+    $("c_categorieen").innerHTML = cats.map(function (cat) {
       return '<fieldset class="c-groep"><legend>' + esc(cat.naam) + "</legend>" +
-        (i === 0 ? '<p class="c-uitleg">Verschillen zijn ten opzichte van de basisopbouw.</p>' : "") +
+        (cat.uitleg ? '<p class="c-uitleg">' + esc(cat.uitleg) + "</p>" : "") +
         '<div class="c-opties">' + cat.opties.map(function (o) { return kaart(cat, o); }).join("") + "</div></fieldset>";
     }).join("");
 
@@ -220,15 +200,15 @@
     }
 
     $("c_keuzes").addEventListener("change", function (e) {
-      if (e.target.type === "radio") kies(e.target.name.slice(2), e.target.value);
+      if (e.target.name === "c_wielset") kies(e.target.value, e.target.checked);
     });
     $("c_opnieuw").addEventListener("click", function () {
-      keuze = Object.assign({}, standaard);
+      keuze = { wielset: standaard.wielset.slice() };
       bewaar();
       werkBij();
       zetVink(false);
       if (!opzetZelf) document.querySelectorAll('input[name="opzet"]').forEach(function (r) { r.checked = false; });
-      $("c_mode_" + keuze.mode).focus({ preventScroll: true });   // de knop zelf verdwijnt
+      $("c_wielset_" + keuze.wielset[0]).focus({ preventScroll: true });   // de knop zelf verdwijnt
     });
     document.querySelectorAll("[data-c-aanvraag]").forEach(function (a) {
       a.addEventListener("click", function () {
@@ -277,7 +257,8 @@
   }
   // Voorkeur uit de configurator overnemen, nooit over een eigen keuze heen
   function vulOpzet(vervang) {
-    const r = $("f_opzet_" + keuze.mode);
+    const g = gekozen(), m = g.every(function (o) { return o.mode === g[0].mode; }) ? g[0].mode : "beide";
+    const r = $("f_opzet_" + m);
     if (!r || opzetZelf) return;
     if (!vervang && form.querySelector('input[name="opzet"]:checked')) return;
     r.checked = true;
@@ -285,13 +266,9 @@
   }
   function opbouwTekst() {
     const t = totalen();
-    return ["Geselecteerde opbouw:"].concat(cats.map(function (cat) {
-      return cat.naam + ": " + optie(cat).naam;
-    }), [
-      "Totaal vanaf: " + toon.prijs(t.prijs) + " (indicatief)",
-      "Gewicht: " + toon.gewicht(t.gewicht) + " (indicatief)",
-      "CO2: " + toon.co2(t.co2) + " (indicatief)"
-    ]).join("\n");
+    return ["Geselecteerde opbouw:", "Groepenset: " + C.groepenset].concat(gekozen().map(function (o) {
+      return "Wielset: " + o.naam;
+    }), ["Totaal vanaf: " + toon.prijs(t.prijs) + " (indicatief)" + (t.extra ? ", " + extraTekst(t) : "")]).join("\n");
   }
 
   // ─── 7. Controle per veld ───

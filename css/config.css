@@ -159,3 +159,9 @@
 
 /* Lokveld tegen spamrobots: onzichtbaar voor bezoekers */
 .k-lok{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Meer dan een set: vierkant vakje met vinkje */
+.c-optie input[type=checkbox]{border-radius:6px}
+.c-optie input[type=checkbox]:checked{border:0;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Cpath d='M5.5 11.5l3.6 3.6 7.2-8'/%3E%3C/svg%3E")}
+[data-c="extra"]{display:block}
+[data-c="extra"]:empty{display:none}

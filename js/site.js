@@ -63,12 +63,12 @@
     road: {
       bandenruimte: D.bandenruimte_road,
       opzet: "Snel op asfalt, lange trainingen, wedstrijden",
-      wissel: "Andere wielset erin en je staat op gravel"
+      wissel: "Andere banden of een tweede wielset, en je staat op gravel"
     },
     gravel: {
       bandenruimte: D.bandenruimte_gravel,
       opzet: "Onverhard, lange dagen, bikepacking",
-      wissel: "Andere wielset erin en je staat op asfalt"
+      wissel: "Andere banden of een tweede wielset, en je staat op asfalt"
     }
   };
   var stage = document.getElementById("stage");
