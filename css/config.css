@@ -137,7 +137,9 @@
 }
 @media(min-width:640px){
   .k-rij{grid-template-columns:1fr 1fr}
-  .c-vast-rij{grid-template-columns:repeat(3,1fr);gap:40px}
+  .c-vast-rij{grid-template-columns:repeat(6,1fr);gap:40px}
+  .c-vast-rij>div{grid-column:span 2}
+  .c-vast-rij>div:nth-child(-n+2){grid-column:span 3}
 }
 @media(min-width:900px){
   .c-intro{grid-template-columns:1fr 1fr}
