@@ -13,10 +13,10 @@ Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy op
 | `index.html` | Alle secties en teksten |
 | `css/tokens.css` | Kleuren, lettertype en maten |
 | `css/site.css`, `css/bike.css`, `css/config.css` | Pagina, fietsmodel met scrollscène, configurator en formulier |
-| `js/bike.js` | Getekend fietsmodel (SVG) en de scrollscène |
+| `js/bike.js` | Getekend fietsmodel (SVG) en de scrollscène. De hero opent met de foto, die gaat bij het scrollen over in de tekening (tijden en crankhoek: `FOTO`) |
 | `js/config.js` | Configurator en aanvraagformulier |
 | `js/site.js` | Menu, road/gravel wissel, geometrietabel |
-| `img/` | Bewerkte foto's voor de site |
+| `img/` | Bewerkte foto's voor de site. `hero-foto.webp` en `hero-foto-1140.webp` zijn de uitgeknipte fiets in de hero, precies passend gemaakt op de tekening |
 | `shots/` | Originele foto's, niet meer direct op de site gebruikt |
 | `voorvertoning/` | Hulpmiddel om de site op je eigen computer te bekijken en aan te passen, geen onderdeel van de site |
 
