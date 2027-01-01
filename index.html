@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/site.css?v=20270101b">
   <link rel="stylesheet" href="css/bike.css?v=20270101b">
   <link rel="stylesheet" href="css/config.css?v=20270101b">
+  <link rel="stylesheet" href="css/kaart.css?v=20270101b">
   <!-- Zonder JavaScript blijft het menu gewoon open staan -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -90,7 +91,7 @@
       <li class="st-step">
         <h2>Eén frame. Dat blijft.</h2>
         <p>Titanium roest niet en heeft geen lak nodig.</p>
-        <p class="st-alleen-lijst">Achter op de zitbuis staat het eigen serienummer van jouw fiets.</p>
+        <p class="st-alleen-lijst">Achter op de zitbuis staat het persoonlijke serienummer van jouw fiets.</p>
       </li>
       <li class="st-step">
         <h2>Andere banden of een tweede wielset, en je staat op gravel.</h2>
@@ -222,6 +223,40 @@
             <div><dt>Balhoofdhoek</dt><dd>De hoek van het balhoofd met de grond. Bepaalt hoe direct de fiets stuurt.</dd></div>
           </dl>
         </div>
+
+        <!-- Kaart met bikefitters. js/kaart.js vult hem uit de Google Sheet. Zonder bikefitters blijft dit zo staan. -->
+        <div class="kaart" id="bikefitters">
+          <div class="kaart_zoek">
+            <h3>Bikefitters bij jou in de buurt</h3>
+            <p class="kaart_voorbeeld" id="kaart_voorbeeld" hidden>Voorbeeldgegevens</p>
+            <div id="kaart_leeg">
+              <p class="kaart_intro" id="kaart_leeg_tekst">We bouwen nu aan ons netwerk van bikefitters. Laat je gegevens achter, dan zoeken we samen iemand bij jou in de buurt.</p>
+              <a class="btn" href="#contact">Laat je gegevens achter</a>
+            </div>
+            <div id="kaart_vol" hidden>
+              <p class="kaart_intro">Vul je postcode in en zie welke bikefitters het dichtst bij je zitten. Of kies een pin op de kaart.</p>
+              <form class="kaart_form" id="kaart_form" novalidate>
+                <label for="kaart_postcode">Jouw postcode</label>
+                <div class="kaart_veld">
+                  <input id="kaart_postcode" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" placeholder="3511 AB" aria-describedby="kaart_fout">
+                  <button class="btn" type="submit">Zoek</button>
+                </div>
+                <p class="kaart_fout" id="kaart_fout" role="alert"></p>
+              </form>
+              <p class="kaart_kop" id="kaart_kop" role="status"></p>
+              <ol class="kaart_lijst" id="kaart_lijst" aria-labelledby="kaart_kop"></ol>
+            </div>
+          </div>
+          <div class="kaart_vak">
+            <div class="kaart_land" id="kaart_land">
+              <img src="img/nederland.svg" width="2710" height="3200" loading="lazy" alt="Kaart van Nederland met de provinciegrenzen">
+              <div class="kaart_pinnen" id="kaart_pinnen" role="group" aria-label="Bikefitters op de kaart"></div>
+            </div>
+            <div class="kaart_kaartje" id="kaart_kaartje" role="region" aria-labelledby="kaart_kaartje_kop" tabindex="-1" hidden></div>
+            <p class="kaart_bron">Kaart: CBS en Kadaster, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl" target="_blank" rel="noopener">CC BY 4.0</a>, vereenvoudigd</p>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -399,5 +434,6 @@
   <script src="js/bike.js?v=20270101b"></script>
   <script src="js/config.js?v=20270101b"></script>
   <script src="js/site.js?v=20270101b"></script>
+  <script src="js/kaart.js?v=20270101b"></script>
 </body>
 </html>

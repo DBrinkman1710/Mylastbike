@@ -31,12 +31,13 @@ def git(*a, tijd=10):
 
 
 def pagina(lokaal):
-    """index.html met de aanklikbalk erbij. Het bestand zelf verandert niet."""
+    """index.html met de aanklikbalk en voorbeeld-bikefitters voor de kaart erbij. Het bestand zelf verandert niet."""
     h = (REPO / "index.html").read_text(encoding="utf-8")
     map_ = "/voorvertoning/" if lokaal else ""
     data = f' data-versie="{git("rev-parse", "--short", "HEAD")}"' + (' data-opslag="lokaal"' if lokaal else "")
     for oud, nieuw in (("<html", "<html" + data),
-                       ("</head>", f'  <link rel="stylesheet" href="{map_}voorvertoning.css">\n</head>'),
+                       ("</head>", f'  <link rel="stylesheet" href="{map_}voorvertoning.css">\n'
+                                  f'  <script src="{map_}voorbeeld-bikefitters.js"></script>\n</head>'),
                        ("</body>", f'  <script src="{map_}voorvertoning.js"></script>\n</body>')):
         if oud not in h:
             sys.exit(f"{oud} niet gevonden in index.html")
@@ -46,7 +47,7 @@ def pagina(lokaal):
 
 def stempel():
     """Verandert zodra een bestand van de site verandert, dan laadt de browser opnieuw."""
-    b = [REPO / "index.html", HIER / "voorvertoning.js", HIER / "voorvertoning.css"]
+    b = [REPO / "index.html", HIER / "voorvertoning.js", HIER / "voorvertoning.css", HIER / "voorbeeld-bikefitters.js"]
     for m in ("css", "js", "img"):
         b += sorted((REPO / m).rglob("*"))
     return str(zlib.crc32(repr([(str(p), p.stat().st_mtime_ns) for p in b if p.is_file()]).encode()))
@@ -156,7 +157,7 @@ def bouw(doel):
     doel.mkdir(parents=True, exist_ok=True)
     for m in ("css", "js", "img"):
         shutil.copytree(REPO / m, doel / m)
-    for b in ("voorvertoning.js", "voorvertoning.css"):
+    for b in ("voorvertoning.js", "voorvertoning.css", "voorbeeld-bikefitters.js"):
         shutil.copy(HIER / b, doel / b)
     (doel / "index.html").write_text(re.sub(r"\?v=[\w.-]+", "", pagina(False)), encoding="utf-8")
     print(f"Klaar: {doel}")
