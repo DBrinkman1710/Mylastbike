@@ -18,8 +18,23 @@ Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy op
 | `js/site.js` | Menu, road/gravel wissel, geometrietabel |
 | `img/` | Bewerkte foto's voor de site |
 | `shots/` | Originele foto's, niet meer direct op de site gebruikt |
+| `voorvertoning/` | Hulpmiddel om de site op je eigen computer te bekijken en aan te passen, geen onderdeel van de site |
 
 Na een wijziging in css of js: verhoog `?v=` in `index.html`, dan laadt elke browser de nieuwe versie.
+
+## Aanpassen en bekijken voordat het live gaat
+
+1. Haal de nieuwste versie op: `git pull` op `main`, en maak daarna een eigen branch.
+2. Start de voorvertoning: dubbelklik op een Mac op `voorvertoning/start.command`, of typ `python3 voorvertoning/start.py`. Op Windows: `py voorvertoning/start.py`. Je hebt alleen Python 3 nodig.
+3. De site opent in je browser en is alleen op jouw computer te zien. Onderin staat een balk:
+   - **Bekijken:** de site gebruiken zoals een bezoeker.
+   - **Opmerking:** klik iets aan en schrijf op wat er anders moet.
+   - **Tekst:** klik een tekst aan en typ de nieuwe versie.
+   - **Lijst:** alles onder elkaar, om te tonen of terug te zetten.
+4. Zeg "verwerk" tegen Claude. Die past de bestanden aan en de pagina laadt vanzelf opnieuw.
+5. Tevreden? Laat Claude een pull request maken. Cloudflare zet daar een testversie bij. Na mergen naar `main` staat het live.
+
+Jouw opmerkingen staan in `voorvertoning/wijzigingen.json`. Dat bestand blijft op je eigen computer en gaat niet mee naar GitHub. De balk komt nooit op de echte site. De regels voor Claude staan in `CLAUDE.md`.
 
 ## Formulier
 
