@@ -8,7 +8,7 @@ window.SITE_DATA = {
   // Prijs en levering
   prijs: "vanaf €5.499",
   basis_prijs: 5499,          // zelfde bedrag als getal, voor het totaal in de configurator
-  levertijd: "wordt nog bepaald",
+  levertijd: "4-6 maanden",
 
   // Frame
   bandenruimte_road: "ontworpen voor banden tot 45 mm",
