@@ -50,6 +50,14 @@
     return d + (dicht ? 'Z' : '');
   }
 
+  // Veelhoek met afgeronde hoeken: punten [x, y, straal]
+  function hoekig(pts) {
+    return pts.map((p, i) => {
+      const n = pts.length, v = eenheid(p, pts[(i + n - 1) % n]), w = eenheid(p, pts[(i + 1) % n]), a = Math.min(p[2] || 0, v[2] / 2), b = Math.min(p[2] || 0, w[2] / 2);
+      return (i ? 'L' : 'M') + n1(p[0] + v[0] * a) + ' ' + n1(p[1] + v[1] * a) + (p[2] ? 'Q' + n1(p[0]) + ' ' + n1(p[1]) + ' ' + n1(p[0] + w[0] * b) + ' ' + n1(p[1] + w[1] * b) : '');
+    }).join('') + 'Z';
+  }
+
   // Omtrek van een buis met wisselende dikte: punten [x, y, dikte]
   function lint(pts) {
     const L = [], R = [];
@@ -258,6 +266,40 @@
       S(vloei([[423, 36.4], [430, 34.8], [447, 39.4], [474, 47], [515, 52.4], [572, 53.8], [622, 55.4], [638, 59]]), '#a5abb2', 1.4, 'opacity=".85"') +
       S(vloei([[452, 60], [474, 71.4], [497, 74.6], [519, 71.6], [545, 68], [575, 68.6], [612, 71.4], [636, 70.6]]), '#5a5f65', 1);
 
+    /* --- Bidonhouders: zwarte kunststof kooi, zonder bidon. Ze zitten achter de buisrand, de boutjes steken er net achter vandaan. --- */
+    // rand = zijkant met de rug langs de buis, gat = opening, lip = bovenkant van de klem, rug = lichtrand, wang = binnenkant van de poot
+    function houder(k, h) {
+      const plaat = hoekig(h.rand) + hoekig(h.gat), l = h.licht;
+      return h.bouten.map(b => C(b, 3.3, '#8b9096', 'stroke="#17181a" stroke-width=".9"') + C([b[0] - .7, b[1] - .8], 1.2, '#e6e7e8')).join('') +
+        h.haken.map(d => S(d, '#08090a', 5, 'stroke-linecap="round" stroke-linejoin="round"') + S(d, '#3d4146', 3.6, 'stroke-linecap="round" stroke-linejoin="round"') + S(d, '#9ba1a8', 1, 'stroke-linecap="round" stroke-linejoin="round" opacity=".8" transform="translate(-.9 -.7)"')).join('') +
+        P(hoekig(h.diep), '#121314') +
+        P(hoekig(h.lip), lin(k + 'l', h.lipLicht[0], h.lipLicht[1], [[0, '#8b9198'], [.25, '#5a5f65'], [1, '#33363a']])) +
+        P(plaat, lin(k + 'p', l[0], l[1], [[0, '#5d6268'], [.22, '#464a4f'], [.5, '#303337'], [.78, '#1f2124'], [1, '#2b2d31']]), 'fill-rule="evenodd" stroke="#0a0b0c" stroke-width=".8"') +
+        P(hoekig(h.wang), lin(k + 'w', h.wangLicht[0], h.wangLicht[1], [[0, '#a5abb2'], [.2, '#6c7177'], [.42, '#1f2124'], [1, '#141516']])) +
+        S(h.rug, '#7a8087', 1, 'stroke-linecap="round" opacity=".8"') + S(h.vouw, '#b3b9c0', 1.1, 'stroke-linecap="round" stroke-linejoin="round" opacity=".85"') +
+        S(h.top, '#8d939a', 1, 'stroke-linecap="round" stroke-linejoin="round" opacity=".9"');
+    }
+    const zitHouder = houder('hz', {
+      rand: [[690, 498, 1.5], [701, 483.5, 4], [705.5, 481.3, 3], [711.5, 484, 4], [741.5, 505.5, 5], [747, 511, 3], [750, 521, 4], [748.5, 530, 4], [743.5, 540, 4], [717, 578, 3], [712, 587, 3], [707.5, 583, 3], [698.5, 552, 9], [691, 520, 8], [689.8, 507, 4]],
+      gat: [[699.5, 493.5, 3], [705.5, 493.8, 4], [737.5, 517.3, 3], [739.7, 521.5, 2], [738.5, 525.5, 2], [712.5, 565, 2], [709, 567.5, 1.5], [704.5, 546, 6], [697.3, 519, 6], [695, 508.5, 3]],
+      diep: [[695.5, 500], [699.5, 492], [706.5, 493], [703, 502, 2], [698.5, 508.5, 1], [694.5, 510]],
+      lip: [[690, 498], [702.8, 475.6, 4], [707.5, 472.8, 3], [712.5, 474.6, 4], [742.5, 499.4, 5], [747.3, 507, 4], [750, 521], [747, 511, 3], [741.5, 505.5, 5], [711.5, 484, 4], [705.5, 481.3, 3], [701, 483.5, 4]],
+      lipLicht: [[714.5, 476], [708.5, 485]], licht: [[702.5, 484], [730.5, 578]],
+      wang: [[739, 525.5], [743.9, 528.5, 1], [743.1, 534, 2], [714, 575.5, 1], [709.9, 568, 1], [712.5, 565]], wangLicht: [[743.5, 528], [711.5, 574]],
+      rug: 'M693.5 517L702 549L710.1 578', vouw: 'M691.5 496.6L701.3 483.9Q703.5 481.4 706.5 481.7Q709.1 482 711.5 484L741.5 505.5Q745.5 508.6 747 512', top: 'M690.7 496.8L703.1 475.8Q705.3 472.7 708.5 473.2Q710.8 473.5 712.9 475L742.1 499.2Q746.1 502.4 747.4 507.4L749.7 520.5L748.3 530L743.5 540L717.3 577.6',
+      haken: ['M689 474.8L683.1 481.5L689.5 498.5', 'M711.5 585L716.5 584L730.1 578.6'], bouten: [[688.1, 514.5], [702.9, 566.5]]
+    });
+    const buisHouder = houder('hb', {
+      rand: [[806.6, 486.3, 4], [818, 473.4, 5], [825, 472.2, 4], [866, 470.2, 5], [871.6, 473.3, 4], [875.6, 489.3, 3], [869.6, 499.8, 2], [869, 504.8, 3], [845.5, 530.8], [821, 558.8, 3], [817, 560.4, 2], [815.4, 540.8, 8]],
+      gat: [[816.6, 491.3, 3], [822, 485.4, 4], [858.5, 482.3, 3], [861.6, 485.8, 2], [863.4, 498.8, 2], [860, 504.8, 3], [828, 539.3, 2], [824.8, 539.6, 2]],
+      diep: [[861, 483.8], [863, 483.8], [864, 499.8], [863, 500.8]],
+      lip: [[806.4, 486.4], [815.8, 470.4, 4], [821, 467.2, 4], [859, 460.8, 4], [865, 462.4, 4], [868.6, 469.3, 4], [871.6, 473.3], [866, 470.2, 5], [825, 472.2, 4], [818, 473.4, 5]],
+      lipLicht: [[841, 462.8], [842, 471.8]], licht: [[821, 471.8], [871, 521.8]],
+      wang: [[816.6, 491.3], [812.6, 496.3, 1.5], [816.8, 534.8, 6], [819.6, 549.8, 1], [824.8, 541.8, 1], [824.6, 539.3]], wangLicht: [[814, 492.8], [822, 547.8]],
+      rug: 'M866 503.2L843 527.8L821.6 552.4', vouw: 'M807.4 485.6L817.4 474.2Q818.8 472.7 821 472.5L865 470.3Q870 470.1 871.5 473.6L875.2 488.4', top: 'M807.2 484.8L815.3 471.3Q817.4 467.8 821.4 467.2L858.6 460.9Q863.6 460.2 865.6 463.8L868.4 469M806.8 487.8L815.4 540.8L817 558.2',
+      haken: ['M883.2 472.8L884.6 480.6L874.6 491.4', 'M802.6 544.8L814 556.4L819 555.4'], bouten: [[869, 508.6], [834.6, 547.4]]
+    });
+
     /* --- Cockpit --- */
     const ringD = 'M1035.6 218.4L1027 192L1066 181L1076.2 206Z';
     const spacer = P(ringD, lin('sp', [1031, 205], [1072, 193], [[0, '#7a7f85'], [.08, '#26282b'], [.35, '#4a4e53'], [.7, '#1b1d1f'], [1, '#555a60']])) + S('M1031.4 205.6L1071 193.8', '#0a0b0c', 1.6) + S('M1035.6 218L1076.2 205.8', '#0b0c0d', 1.6);
@@ -368,7 +410,7 @@
       D('verrearm', verreCrank) + D('frame', frameAchter) + D('rem', achterRem) + D('vork', vorkAchter) +
       D('achterwiel', wiel('w1', REAR)) + D('voorwiel', wiel('w2', FRONT, true)) +
       D('cassette', cassette) + D('ketting', kettingLaag('kA')) +
-      D('pen', pen + zadel) + D('vork', vork) + D('frame', frame) +
+      D('pen', pen + zadel) + D('vork', vork) + D('zithouder', zitHouder) + D('buishouder', buisHouder) + D('frame', frame) +
       D('cockpit', cockpit) + D('derailleur', achterDer) + D('voorder', voorDer) + D('crank', crank) + D('ketting', kettingLaag('kV')) + D('arm', crankArm) +
       '</g></g>';
 
@@ -383,6 +425,8 @@
     pen:        { van: .13, tot: .40, x: -72, y: -258, s: 1.1 },
     voorwiel:   { van: .34, tot: .64, x: 1080, y: 0, s: 1 },
     achterwiel: { van: .40, tot: .68, x: -1080, y: 0, s: 1 },
+    zithouder:  { van: .54, tot: .70, x: 34, y: -10, s: 1.1 },
+    buishouder: { van: .58, tot: .74, x: -8, y: -78, s: 1.1 },
     crank:      { van: .66, tot: .84, x: 46, y: 60, s: 1.5 },
     cassette:   { van: .70, tot: .86, x: -26, y: 34, s: 1.5 },
     derailleur: { van: .76, tot: .90, x: -46, y: 110, s: 1.25 },
@@ -394,7 +438,8 @@
   // punt waaromheen een onderdeel groter of kleiner wordt
   const DRAAIPUNT = {
     vork: [1166, 500], cockpit: [1190, 190], pen: [560, 180], achterwiel: REAR, voorwiel: FRONT, crank: BB, arm: BB, verrearm: BB,
-    cassette: REAR, derailleur: [400, 720], voorder: [672, 620], rem: [450, 626], ketting: [570, 700]
+    cassette: REAR, derailleur: [400, 720], voorder: [672, 620], rem: [450, 626], ketting: [570, 700],
+    zithouder: [700, 540], buishouder: [845, 530]
   };
   const ONDERDELEN = Object.keys(DRAAIPUNT);
   const GROEPEN = ['s105', 'centaur', 'grx', 'ultegra', 'super_record'];
@@ -518,7 +563,8 @@
     vork: [[1160, 564, 1224, 636], [1052, 250, 1258, 674]], achterwiel: [[60, 342, 672, 954]], voorwiel: [[928, 342, 1540, 954]],
     cassette: [[306, 588, 426, 708]], ketting: [[316, 600, 560, 806], [560, 616, 822, 806]], pen: [[412, 26, 654, 388]],
     cockpit: [[1010, 90, 1366, 288]], derailleur: [[288, 600, 468, 814]], voorder: [[624, 566, 716, 678]],
-    crank: [[634, 622, 816, 804]], arm: [[694, 682, 894, 742]]
+    crank: [[634, 622, 816, 804]], arm: [[694, 682, 894, 742]],
+    zithouder: [[674, 466, 754, 594]], buishouder: [[792, 456, 890, 570]]
   };
 
   function maakLagen(fiets, doek, zoom) {
@@ -664,7 +710,7 @@
   /* Per onderdeel, in tekeneenheden:
      uit   = plek in het uiteengenomen beeld, langs de eigen as
      staand = afwijkende plek op een smal, hoog scherm
-     weg   = verplaatsing daarna om het beeld te verlaten
+     weg   = verplaatsing daarna om het beeld te verlaten (rem, voorder en houders vervagen al onderweg)
      vanaf = waar het stuk bij het opbouwen vandaan komt, zonder deze regel: van opzij en dan langs de eigen as
      s     = iets dichterbij of verder weg
      t     = eigen stukje van [uit elkaar, weg, terug] */
@@ -679,6 +725,8 @@
     arm:        { uit: [355, 130], weg: [1400, 60], vanaf: [110, 120], s: 1.08, t: [[.22, .8], [.12, .76], [.58, .8]] },
     crank:      { uit: [300, 130], weg: [1400, 60], vanaf: [80, 120], s: 1.04, t: [[.26, .82], [.16, .8], [.54, .76]] },
     verrearm:   { uit: [300, 130], weg: [1400, 60], vanaf: [80, 120], s: 1, t: [[.26, .82], [.18, .82], [.54, .76]] },
+    zithouder:  { uit: [22, -6], staand: [24, 27], weg: [-42, -150], vanaf: [34, -10], s: 1, t: [[.3, .84], [.02, .54], [.42, .62]] },
+    buishouder: { uit: [-6, -50], staand: [112, 96], weg: [128, -150], vanaf: [-8, -78], s: 1, t: [[.34, .88], [0, .5], [.47, .67]] },
     cockpit:    { uit: [-42, -134], weg: [1400, -30], s: 1.02, t: [[.3, .9], [.2, .84], [.16, .46]] },
     pen:        { uit: [-38, -135], weg: [-1400, -30], s: 1.02, t: [[.34, .95], [.22, .86], [.2, .52]] },
     vork:       { uit: [45, 143], weg: [1400, 60], s: 1.02, t: [[.4, 1], [.26, .92], [.04, .36]] }
@@ -686,7 +734,8 @@
   // Uitsneden in tekeneenheden: [links, boven, rechts, onder]
   const VAK = { fiets: [56, 22, 1544, 962], liggend: [-404, -118, 1924, 1064], staand: [206, -122, 1494, 1876], frame: [340, 180, 1140, 762], terug: [56, -180, 1544, 962] };
   /* Labels in het uiteengenomen beeld: p = tekstpunt, lijn = dunne aanwijslijn, mag een knik hebben
-     kant = welke zijde van de tekst op p ligt: l(inks), r(echts), m(idden), o(nder) of b(oven) */
+     kant = welke zijde van de tekst op p ligt: l(inks), r(echts), m(idden), o(nder) of b(oven)
+     Staat een label niet in de lijst, dan is er op dat formaat geen plek voor. */
   const LABEL = {
     liggend: {
       cockpit: { p: [1404, -15], kant: 'l', lijn: [[1328, -15], [1392, -15]] },
@@ -694,7 +743,8 @@
       frame: { p: [808, 212], kant: 'o', lijn: [[808, 222], [808, 259]] },
       serie: { p: [474, 262], kant: 'r', lijn: [[486, 262], [520, 262], [634, 440]] },
       groep: { p: [650, 976], kant: 'b' },
-      wiel: { p: [1624, 294], kant: 'o', lijn: [[1624, 304], [1624, 346]] }
+      wiel: { p: [1624, 294], kant: 'o', lijn: [[1624, 304], [1624, 346]] },
+      houders: { p: [826, 386], kant: 'o' }
     },
     staand: {
       cockpit: { p: [1186, -92], kant: 'm' }, zadel: { p: [626, -78], kant: 'l' }, frame: { p: [796, 400], kant: 'm' },
@@ -801,7 +851,10 @@
       labelVak.classList.toggle('is-klein', h.z < .27);
       labelVak.classList.toggle('is-mini', h.z < .17);
       labels.forEach(el => {
-        const l = LABEL[opbouw][el.dataset.label], p = px(l.p);
+        const l = LABEL[opbouw][el.dataset.label];
+        el.hidden = !l;
+        if (!l) return;
+        const p = px(l.p);
         el.style.transform = 'translate(' + n1(p[0]) + 'px,' + n1(p[1]) + 'px) translate(' + ({ l: '0', r: '-100%' }[l.kant] || '-50%') + ',' + ({ o: '-100%', b: '0' }[l.kant] || '-50%') + ')';
         el.style.textAlign = { l: 'left', r: 'right' }[l.kant] || 'center';
         if (l.lijn) d += 'M' + l.lijn.map(p => px(p).map(n1).join(' ')).join('L');
@@ -896,7 +949,7 @@
           const a = zacht(bereik(d.t[0], u)), b0 = bereik(d.t[1], w), b = b0 * b0 * (1.6 - .6 * b0);
           x = E[0] * a + d.weg[0] * b; y = E[1] * a + d.weg[1] * b;
           sch = 1 + (d.s - 1) * a;
-          dek = 1 - (k === 'rem' || k === 'voorder' ? zacht(deel(b0, .1, .5)) : zacht(deel(b0, .72, 1)));
+          dek = 1 - (/rem|voorder|houder/.test(k) ? zacht(deel(b0, .1, .5)) : zacht(deel(b0, .72, 1)));
         }
         sc.plaats(k, x, y, sch, dek * (k === 'voorwiel' || k === 'achterwiel' ? opWiel : op), DRAAIPUNT[k] === BB ? hoek : 0);
         if (k === 'achterwiel') wa = [x, dek]; else if (k === 'voorwiel') wv = [x, dek];
