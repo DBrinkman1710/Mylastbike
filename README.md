@@ -17,6 +17,7 @@ Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy op
 | `js/config.js` | Configurator en aanvraagformulier |
 | `js/site.js` | Menu, road/gravel wissel |
 | `js/kaart.js`, `css/kaart.css`, `js/kaart-pc4.json`, `img/nederland.svg` | Kaart met bikefitters: gedrag, vormgeving, postcodetabel en de kaart zelf |
+| `sheet/bikefitters.gs` | Script voor in de Google Sheet met bikefitters: geeft de gegevens door en maakt de synchroniseerknop |
 | `img/` | Bewerkte foto's voor de site. `hero-foto.webp` en `hero-foto-1140.webp` zijn de uitgeknipte fiets in de hero, precies passend gemaakt op de tekening |
 | `shots/` | Originele foto's, niet meer direct op de site gebruikt |
 | `voorvertoning/` | Hulpmiddel om de site op je eigen computer te bekijken en aan te passen, geen onderdeel van de site |
@@ -43,7 +44,9 @@ Het formulier stuurt naar `/api/lead` (`functions/api/lead.js`, een Cloudflare P
 
 ## Kaart met bikefitters
 
-De kaart in de sectie Geometrie leest het tabblad `Website` van de Google Sheet met bikefitters, met de kolommen `bedrijfsnaam`, `naam`, `straat`, `postcode`, `plaats`, `telefoon` en `email`. Publiceer alleen dat tabblad: in Google Sheets via Bestand, Delen, Publiceren op internet, met `Website` en CSV als keuze. Alles op dat tabblad is daarna voor iedereen te lezen. Zet de link in Cloudflare Pages als variabele `BIKEFITTERS_CSV` en deploy opnieuw. Je kunt hem ook invullen als `CSV_ADRES` bovenin `functions/api/bikefitters.js`. Een wijziging in de sheet staat meestal binnen tien minuten op de site. Een rij zonder bedrijfsnaam of geldige postcode wordt overgeslagen. Zonder link of zonder bikefitters toont de site de tekst dat het netwerk nog in opbouw is. In de voorvertoning staan verzonnen bikefitters uit `voorvertoning/voorbeeld-bikefitters.js`, met `?kaart=leeg` achter het adres zie je de kaart zonder.
+De kaart in de sectie Geometrie leest het tabblad `Website` van de Google Sheet met bikefitters, met de kolommen `bedrijfsnaam`, `naam`, `straat`, `postcode`, `plaats`, `telefoon` en `email`. De sheet zelf blijft privé, een klein script geeft alleen dat tabblad door. Een wijziging staat binnen een minuut of twee vanzelf op de site. Met het menu **Website, Synchroniseer nu** in de sheet gaat het meteen en zie je welke bikefitters op de site staan en welke rij nog iets mist.
+
+Eenmalig koppelen: open in de sheet Extensies, Apps Script, plak `sheet/bikefitters.gs` en sla op. Kies Implementeren, Nieuwe implementatie, type Web-app, uitvoeren als jezelf, toegang voor iedereen. Zet het adres dat eindigt op `/exec` in `CSV_ADRES` bovenin `functions/api/bikefitters.js`, of in Cloudflare Pages als variabele `BIKEFITTERS_CSV`. Zonder adres of zonder bikefitters toont de site de tekst dat het netwerk nog in opbouw is. In de voorvertoning staan verzonnen bikefitters uit `voorvertoning/voorbeeld-bikefitters.js`, met `?kaart=leeg` achter het adres zie je de kaart zonder.
 
 De postcode van de bezoeker blijft in de browser. `js/kaart-pc4.json` bevat per viercijferige postcode het midden van de adressen (bron: [BAGdata.nl](https://github.com/Bagdata-nl/postcodes-nederland), CC0, stand 9 december 2026). De provinciegrenzen komen van CBS en Kadaster via [cartomap](https://github.com/cartomap/nl), CC BY 4.0. De bronvermelding onder de kaart moet daarom blijven staan.
 

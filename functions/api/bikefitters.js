@@ -1,32 +1,40 @@
 // Geeft de bikefitters uit de Google Sheet aan de kaart (Cloudflare Pages Function, adres: /api/bikefitters).
 //
-// De sheet heeft een tabblad "Website" met de kolommen uit VELDEN. Alleen dat tabblad wordt gepubliceerd:
-// Bestand > Delen > Publiceren op internet > tabblad "Website" > CSV. Zet de link die je krijgt in Cloudflare Pages:
-//   Settings > Variables and Secrets > BIKEFITTERS_CSV
-// of hieronder in CSV_ADRES. Zonder adres is de lijst leeg en toont de site dat we het netwerk nog opbouwen.
+// In de sheet staat een klein script (sheet/bikefitters.gs) dat alleen het tabblad "Website" doorgeeft, met de
+// kolommen uit VELDEN. Het adres van dat script (https://script.google.com/macros/s/.../exec) staat in CSV_ADRES,
+// of in Cloudflare Pages als BIKEFITTERS_CSV. Een als CSV gepubliceerd tabblad werkt ook, maar loopt minuten achter.
+// Zonder adres is de lijst leeg en toont de site dat we het netwerk nog opbouwen.
+//
+// De knop "Synchroniseer nu" in de sheet roept /api/bikefitters?ververs=1 aan: dan lezen we de sheet meteen opnieuw.
 //
 // Antwoord: { "status": "ok" | "leeg" | "storing", "bikefitters": [ { bedrijfsnaam, naam, ... } ] }
 const CSV_ADRES = "";
 
 const VELDEN = ["bedrijfsnaam", "naam", "straat", "postcode", "plaats", "telefoon", "email"];
 const MAX_TEKENS = 1000000;
-const BEWAAR = { ok: 300, leeg: 300, storing: 30 };   // seconden in de cache
+const BEWAAR = { ok: 60, leeg: 60, storing: 15 };     // seconden in de cache
+const RUST = 3000;                                    // ververst iemand vaker, dan lezen we de sheet niet steeds opnieuw
 
 export async function onRequestGet({ request, env, waitUntil }) {
   const cache = typeof caches === "undefined" ? null : caches.default;
-  const sleutel = new URL("/api/bikefitters", request.url).href;   // zonder ?..., anders is de cache te omzeilen
+  const url = new URL(request.url);
+  const ververs = url.searchParams.get("ververs") === "1";
+  const sleutel = new URL("/api/bikefitters", url).href;           // zonder ?..., anders is de cache te omzeilen
   const bewaard = cache && await cache.match(sleutel);
-  if (bewaard) return bewaard;
+  const vers = bewaard && Date.now() - Number(bewaard.headers.get("X-Gelezen")) < RUST;
+  if (bewaard && (!ververs || vers)) return bewaard;
 
   const uit = await haalOp(((env && env.BIKEFITTERS_CSV) || CSV_ADRES).trim());
   const antwoord = new Response(JSON.stringify(uit), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "public, max-age=" + BEWAAR[uit.status],
-      "X-Content-Type-Options": "nosniff"
+      "X-Content-Type-Options": "nosniff",
+      "X-Gelezen": String(Date.now())
     }
   });
-  if (cache) waitUntil(cache.put(sleutel, antwoord.clone()));
+  // Mislukt het verversen, dan blijft de vorige lijst nog even staan
+  if (cache && !(ververs && uit.status === "storing")) waitUntil(cache.put(sleutel, antwoord.clone()));
   return antwoord;
 }
 
@@ -41,10 +49,12 @@ async function haalOp(adres) {
   }
 }
 
-// Alleen Google Docs. Google stuurt zelf door naar googleusercontent.com, elk ander adres weigeren we.
+const BRONNEN = ["https://script.google.com", "https://docs.google.com"];
+
+// Alleen Google. Google stuurt zelf door naar googleusercontent.com, elk ander adres weigeren we.
 async function haalCsv(adres) {
   let url = new URL(adres);
-  if (url.origin !== "https://docs.google.com") throw new Error("adres is niet van https://docs.google.com/");
+  if (!BRONNEN.includes(url.origin)) throw new Error("adres is niet van Google Apps Script of Google Docs");
   const stop = AbortSignal.timeout(9000);
   for (let i = 0; i < 4; i++) {
     const r = await fetch(url.href, { redirect: "manual", signal: stop });
@@ -56,7 +66,7 @@ async function haalCsv(adres) {
       return csv;
     }
     url = new URL(door, url);
-    const goed = url.origin === "https://docs.google.com" ||
+    const goed = BRONNEN.includes(url.origin) ||
       (url.protocol === "https:" && !url.port && url.hostname.endsWith(".googleusercontent.com"));
     if (!goed) throw new Error("onverwachte doorverwijzing");
   }
