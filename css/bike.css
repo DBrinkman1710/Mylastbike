@@ -129,6 +129,7 @@
 .st-labels[data-opbouw="staand"] [data-label="zadel"] span,
 .st-labels.is-klein [data-label="zadel"] span,
 .st-labels.is-klein [data-label="frame"] span,
+.st-labels.is-klein [data-label="houders"],
 .st-labels.is-mini[data-opbouw="staand"] [data-label="frame"],
 .st-labels.is-mini[data-opbouw="staand"] [data-label="serie"] span{display:none}      /* heel klein scherm: geen plek in de driehoek */
 

@@ -68,6 +68,10 @@ window.SITE_DATA = {
       {
         naam: "Banden",
         tekst: "Schwalbe of Continental. De maat en het profiel kiezen we samen tijdens de intake. Een extra paar banden voor dezelfde wielen kan ook."
+      },
+      {
+        naam: "Bidonhouders",
+        tekst: "Twee bidonhouders, gemonteerd op het frame."
       }
     ]
   }
