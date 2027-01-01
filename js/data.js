@@ -51,7 +51,7 @@ window.SITE_DATA = {
     toelichting: [
       {
         naam: "Groepenset",
-        tekst: "Standaard Shimano 105, mechanisch, met hydraulische schijfremmen. De 105 bestaat sinds 1982 en staat bekend als betrouwbaar. Geen accu, en slijtdelen vervang je los, dus met goed onderhoud rijd je er lang mee. Liever een andere groepenset? Vraag het aan, dan kijken we samen wat past."
+        tekst: "Wij kiezen standaard voor de mechanische Shimano 105: hoog gewaardeerd in onafhankelijke tests, met betaalbare onderdelen en zonder accu. Voor ons de beste balans tussen prijs, kwaliteit en onderhoud. Liever een andere groepenset? Vraag het aan, dan kijken we samen wat past."
       },
       {
         naam: "Persoonlijk serienummer",
