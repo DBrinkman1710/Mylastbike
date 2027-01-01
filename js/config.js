@@ -91,6 +91,9 @@
     })(begin);
   }
 
+  // Houdt een stukje tekst op een regel, zodat een smal scherm alleen na het middenpuntje afbreekt
+  function eenRegel(t) { return t.replace(/ /g, "\u00a0").replace("+€", "+\u2060€"); }
+
   function werkBij(opties) {
     const direct = opties && opties.direct;
     const t = totalen();
@@ -113,10 +116,10 @@
     const opFiets = opDeFiets();
     W.opties.forEach(function (o) {
       const aan = keuze.wielset.includes(o.id), p = o.prijs_delta ? "+" + toon.prijs(o.prijs_delta) : "inbegrepen";
-      const los = "Extra set: " + (o.extra_prijs ? "+" + toon.prijs(o.extra_prijs) : "prijs op aanvraag");
+      const los = "Extra wielset: " + (o.extra_prijs ? "+" + toon.prijs(o.extra_prijs) : "prijs op aanvraag");
       $("c_wielset_" + o.id).checked = aan;
       $("c_wielset_" + o.id + "_v").textContent = o === opFiets ? p.charAt(0).toUpperCase() + p.slice(1)
-        : aan ? los : "Enige set: " + p + " · " + los;
+        : aan ? los : eenRegel("Enige set: " + p + " ·") + " " + eenRegel(los);
     });
 
     tekenFiets();
@@ -125,7 +128,7 @@
     clearTimeout(liveTimer);
     if (!direct) {
       liveTimer = setTimeout(function () {
-        $("c_live").textContent = "Totaal vanaf " + toon.prijs(t.prijs) + " indicatief" + (extraTekst(t) ? ", " + extraTekst(t) : "") + ".";
+        $("c_live").textContent = "Totaal vanaf " + toon.prijs(t.prijs) + (extraTekst(t) ? ", " + extraTekst(t) : "") + ".";
       }, 900);
     }
   }
@@ -276,8 +279,8 @@
   function opbouwTekst() {
     const t = totalen(), eerste = opDeFiets();
     return ["Geselecteerde opbouw:", "Groepenset: " + C.groepenset].concat(gekozen().map(function (o) {
-      return "Wielset: " + o.naam + (o === eerste ? "" : " (extra set, " + (o.extra_prijs ? "+" + toon.prijs(o.extra_prijs) : "prijs op aanvraag") + ")");
-    }), ["Totaal vanaf: " + toon.prijs(t.prijs) + " (indicatief)" + (extraTekst(t) ? ", " + extraTekst(t) : "")]).join("\n");
+      return "Wielset: " + o.naam + (o === eerste ? "" : " (extra wielset, " + (o.extra_prijs ? "+" + toon.prijs(o.extra_prijs) : "prijs op aanvraag") + ")");
+    }), ["Totaal vanaf: " + toon.prijs(t.prijs) + (extraTekst(t) ? ", " + extraTekst(t) : "")]).join("\n");
   }
 
   // ─── 7. Controle per veld ───

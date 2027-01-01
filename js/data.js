@@ -16,14 +16,6 @@ window.SITE_DATA = {
   framegewicht: "volgt na weging",
   legering: "3Al/2.5V titanium",
 
-  // Geometrie: waarden volgen na de eerste meetronde met bikefitters
-  geometrie: [
-    { maat: "S",  stack: "volgt", reach: "volgt", zithoek: "volgt", balhoofd: "volgt" },
-    { maat: "M",  stack: "volgt", reach: "volgt", zithoek: "volgt", balhoofd: "volgt" },
-    { maat: "L",  stack: "volgt", reach: "volgt", zithoek: "volgt", balhoofd: "volgt" },
-    { maat: "XL", stack: "volgt", reach: "volgt", zithoek: "volgt", balhoofd: "volgt" }
-  ],
-
   // Contact
   mailadres: "info@mylastbike.com",
 
@@ -37,7 +29,6 @@ window.SITE_DATA = {
 
   // Configurator — alleen de keuzes met echte impact staan als selectie.
   // De definitieve specificatie leggen we altijd samen vast tijdens het intakegesprek.
-  // Prijzen zijn indicatief.
   configurator: {
     groepenset: "Shimano 105, mechanisch, 2x12",
     categorieen: [
@@ -45,8 +36,8 @@ window.SITE_DATA = {
         id: "wielset",
         naam: "Wielset",
         meervoud: true,          // meer dan een set tegelijk mag, minstens een blijft altijd staan
-        uitleg: "Kies één set of meer. Wil je alleen carbon, zet aluminium dan uit. Een extra set is compleet met banden, cassette en remschijven.",
-        // prijs_delta: meerprijs als deze set op de fiets zit. extra_prijs: prijs als extra set (null = op aanvraag)
+        uitleg: "Kies één set of meer. Wil je alleen carbon, zet aluminium dan uit. Een extra wielset is compleet met banden, cassette en remschijven.",
+        // prijs_delta: meerprijs als deze set op de fiets zit. extra_prijs: prijs als extra wielset (null = op aanvraag)
         opties: [
           { id: "alu_road", wiel: "alu", mode: "road", naam: "Aluminium road", omschrijving: "DT Swiss GR 1600 Spline 25 met wegbanden.", prijs_delta: 0, extra_prijs: 695, standaard: true },
           { id: "alu_gravel", wiel: "alu", mode: "gravel", naam: "Aluminium gravel", omschrijving: "DT Swiss GR 1600 Spline 25 met gravelbanden.", prijs_delta: 0, extra_prijs: 695 },
@@ -63,8 +54,8 @@ window.SITE_DATA = {
         tekst: "Standaard Shimano 105, mechanisch, met hydraulische schijfremmen. De 105 bestaat sinds 1982 en staat bekend als betrouwbaar. Geen accu, en slijtdelen vervang je los, dus met goed onderhoud rijd je er lang mee. Liever een andere groepenset? Vraag het aan, dan kijken we samen wat past."
       },
       {
-        naam: "Eigen serienummer",
-        tekst: "Elke fiets krijgt een eigen nummer, achterop in het frame gegraveerd. Voorop staat ons logo."
+        naam: "Persoonlijk serienummer",
+        tekst: "Elke fiets krijgt een persoonlijk nummer, achterop in het frame gegraveerd. Voorop staat ons logo."
       },
       {
         naam: "Stuur",

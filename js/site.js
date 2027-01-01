@@ -92,61 +92,7 @@
     zetMode("road");
   }
 
-  // ───── 4. Geometrie ─────
-  // Zolang alles op "volgt" staat, tonen we alleen de maten.
-  // Vul je echte waarden in data.js in, dan verschijnt hier vanzelf de tabel.
-  // Een kaal getal krijgt zelf de eenheid erbij (mm of graden).
-  var KOLOMMEN = [
-    { veld: "stack", kop: "Stack", eenheid: " mm" },
-    { veld: "reach", kop: "Reach", eenheid: " mm" },
-    { veld: "zithoek", kop: "Zitbuishoek", eenheid: "°" },
-    { veld: "balhoofd", kop: "Balhoofdhoek", eenheid: "°" }
-  ];
-  var geoVak = document.getElementById("geo_sizes");
-  var maten = document.getElementById("geo_maten");
-
-  function bekend(v) { return v !== undefined && v !== null && !/^\s*(volgt.*)?$/i.test(String(v)); }
-  function cel(soort, tekst, scope) {
-    var el = document.createElement(soort);
-    el.textContent = tekst;
-    if (scope) el.scope = scope;
-    return el;
-  }
-
-  if (geoVak && maten && Array.isArray(D.geometrie) && D.geometrie.length) {
-    maten.textContent = "";
-    D.geometrie.forEach(function (r) { maten.appendChild(cel("li", r.maat)); });
-
-    var echt = D.geometrie.some(function (r) {
-      return KOLOMMEN.some(function (k) { return bekend(r[k.veld]); });
-    });
-    if (echt) {
-      var tabel = document.createElement("table");
-      tabel.className = "geo_table";
-      var kop = tabel.createTHead().insertRow();
-      kop.appendChild(cel("th", "Maat", "col"));
-      KOLOMMEN.forEach(function (k) { kop.appendChild(cel("th", k.kop, "col")); });
-      var body = tabel.createTBody();
-      D.geometrie.forEach(function (r) {
-        var rij = body.insertRow();
-        rij.appendChild(cel("th", r.maat, "row"));
-        KOLOMMEN.forEach(function (k) {
-          var v = r[k.veld];
-          var tekst = !bekend(v) ? "volgt" : /^[\d.,]+$/.test(String(v)) ? v + k.eenheid : v;
-          rij.appendChild(cel("td", tekst));
-        });
-      });
-      var doos = document.createElement("div");
-      doos.className = "geo_table_box";
-      doos.tabIndex = 0;
-      doos.setAttribute("role", "region");
-      doos.setAttribute("aria-label", "Geometrietabel per framemaat");
-      doos.appendChild(tabel);
-      geoVak.replaceChildren(doos);
-    }
-  }
-
-  // ───── 5. Scroll: actieve link en rustige beweging van de foto's ─────
+  // ───── 4. Scroll: actieve link en rustige beweging van de foto's ─────
   var links = Array.prototype.slice.call(document.querySelectorAll("#nav_links a"));
   var fotos = Array.prototype.slice.call(document.querySelectorAll("[data-settle]"));
   var wacht = false;

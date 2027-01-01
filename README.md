@@ -4,7 +4,7 @@ Eén lange pagina, statisch, geen build stap. Open `index.html` in de browser en
 
 ## Cijfers aanpassen (prijs, levertijd)
 
-Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy opnieuw, klaar. Zet bij een nieuwe prijs ook het getal `basis_prijs` goed, daar rekent de configurator mee. Per wielset staat `prijs_delta` (meerprijs op de fiets) en `extra_prijs` (prijs als extra set). Zet `extra_prijs` op `null` voor "prijs op aanvraag".
+Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy opnieuw, klaar. Zet bij een nieuwe prijs ook het getal `basis_prijs` goed, daar rekent de configurator mee. Per wielset staat `prijs_delta` (meerprijs op de fiets) en `extra_prijs` (prijs als extra wielset). Zet `extra_prijs` op `null` voor "prijs op aanvraag".
 
 ## Opbouw
 
@@ -15,7 +15,7 @@ Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy op
 | `css/site.css`, `css/bike.css`, `css/config.css` | Pagina, fietsmodel met scrollscène, configurator en formulier |
 | `js/bike.js` | Getekend fietsmodel (SVG) en de scrollscène. De hero opent met de foto, die gaat bij het scrollen over in de tekening (tijden en crankhoek: `FOTO`) |
 | `js/config.js` | Configurator en aanvraagformulier |
-| `js/site.js` | Menu, road/gravel wissel, geometrietabel |
+| `js/site.js` | Menu, road/gravel wissel |
 | `img/` | Bewerkte foto's voor de site. `hero-foto.webp` en `hero-foto-1140.webp` zijn de uitgeknipte fiets in de hero, precies passend gemaakt op de tekening |
 | `shots/` | Originele foto's, niet meer direct op de site gebruikt |
 | `voorvertoning/` | Hulpmiddel om de site op je eigen computer te bekijken en aan te passen, geen onderdeel van de site |
