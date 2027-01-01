@@ -8,7 +8,7 @@
 // De knop "Synchroniseer nu" in de sheet roept /api/bikefitters?ververs=1 aan: dan lezen we de sheet meteen opnieuw.
 //
 // Antwoord: { "status": "ok" | "leeg" | "storing", "bikefitters": [ { bedrijfsnaam, naam, ... } ] }
-const CSV_ADRES = "";
+const CSV_ADRES = "https://script.google.com/macros/s/AKfycby9w5iujIgHnGiPIiFhNiY_rjKKASMlMhoF8WEE4QaeJK3da9niL5sg2G03btxO30sP/exec";
 
 const VELDEN = ["bedrijfsnaam", "naam", "straat", "postcode", "plaats", "telefoon", "email"];
 const MAX_TEKENS = 1000000;
