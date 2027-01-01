@@ -4,7 +4,7 @@ Eén lange pagina, statisch, geen build stap. Open `index.html` in de browser en
 
 ## Cijfers aanpassen (prijs, levertijd)
 
-Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy opnieuw, klaar. Zet bij een nieuwe prijs ook het getal `basis_prijs` goed, daar rekent de configurator mee. Per wielset staat `prijs_delta` (meerprijs op de fiets) en `extra_prijs` (prijs als extra set). Zet `extra_prijs` op `null` voor "prijs op aanvraag".
+Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy opnieuw, klaar. Zet bij een nieuwe prijs ook het getal `basis_prijs` goed, daar rekent de configurator mee. Per wielset staat `prijs_delta` (meerprijs op de fiets) en `extra_prijs` (prijs als extra wielset). Zet `extra_prijs` op `null` voor "prijs op aanvraag".
 
 ## Opbouw
 
@@ -15,7 +15,8 @@ Alles wat kan veranderen staat in **`js/data.js`**. Pas de waarde aan, deploy op
 | `css/site.css`, `css/bike.css`, `css/config.css` | Pagina, fietsmodel met scrollscène, configurator en formulier |
 | `js/bike.js` | Getekend fietsmodel (SVG) en de scrollscène. De hero opent met de foto, die gaat bij het scrollen over in de tekening (tijden en crankhoek: `FOTO`) |
 | `js/config.js` | Configurator en aanvraagformulier |
-| `js/site.js` | Menu, road/gravel wissel, geometrietabel |
+| `js/site.js` | Menu, road/gravel wissel |
+| `js/kaart.js`, `css/kaart.css`, `js/kaart-pc4.json`, `img/nederland.svg` | Kaart met bikefitters: gedrag, vormgeving, postcodetabel en de kaart zelf |
 | `img/` | Bewerkte foto's voor de site. `hero-foto.webp` en `hero-foto-1140.webp` zijn de uitgeknipte fiets in de hero, precies passend gemaakt op de tekening |
 | `shots/` | Originele foto's, niet meer direct op de site gebruikt |
 | `voorvertoning/` | Hulpmiddel om de site op je eigen computer te bekijken en aan te passen, geen onderdeel van de site |
@@ -39,6 +40,12 @@ Jouw opmerkingen staan in `voorvertoning/wijzigingen.json`. Dat bestand blijft o
 ## Formulier
 
 Het formulier stuurt naar `/api/lead` (`functions/api/lead.js`, een Cloudflare Pages Function). Die zet de aanvraag in GetYippie, in de kolom Aanvragen of Interesse, en mailt hem via Resend door. Voor de mail zijn in Cloudflare Pages twee variabelen nodig: `RESEND_API_KEY` (secret) en `LEAD_MAIL_VAN`, bijvoorbeeld `My Last Bike <site@mylastbike.com>`. Optioneel: `LEAD_MAIL_NAAR`. Versturen werkt alleen op mylastbike.com en www.mylastbike.com. Op elke andere plek, zoals een testversie, wordt niets verstuurd.
+
+## Kaart met bikefitters
+
+De kaart in de sectie Geometrie leest het tabblad `Website` van de Google Sheet met bikefitters, met de kolommen `bedrijfsnaam`, `naam`, `straat`, `postcode`, `plaats`, `telefoon` en `email`. Publiceer alleen dat tabblad: in Google Sheets via Bestand, Delen, Publiceren op internet, met `Website` en CSV als keuze. Alles op dat tabblad is daarna voor iedereen te lezen. Zet de link in Cloudflare Pages als variabele `BIKEFITTERS_CSV` en deploy opnieuw. Je kunt hem ook invullen als `CSV_ADRES` bovenin `functions/api/bikefitters.js`. Een wijziging in de sheet staat meestal binnen tien minuten op de site. Een rij zonder bedrijfsnaam of geldige postcode wordt overgeslagen. Zonder link of zonder bikefitters toont de site de tekst dat het netwerk nog in opbouw is. In de voorvertoning staan verzonnen bikefitters uit `voorvertoning/voorbeeld-bikefitters.js`, met `?kaart=leeg` achter het adres zie je de kaart zonder.
+
+De postcode van de bezoeker blijft in de browser. `js/kaart-pc4.json` bevat per viercijferige postcode het midden van de adressen (bron: [BAGdata.nl](https://github.com/Bagdata-nl/postcodes-nederland), CC0, stand 9 december 2026). De provinciegrenzen komen van CBS en Kadaster via [cartomap](https://github.com/cartomap/nl), CC BY 4.0. De bronvermelding onder de kaart moet daarom blijven staan.
 
 ## Online zetten
 

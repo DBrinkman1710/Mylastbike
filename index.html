@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Last Bike</title>
-  <meta name="description" content="Eén titanium frame dat racefiets en gravelbike is. Geassembleerd in Nederland. Gebouwd om je laatste fiets te zijn.">
+  <meta name="description" content="Eén titanium frame goed voor de weg en op gravel. Geassembleerd in Nederland. Gebouwd om je laatste fiets te zijn.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%2317181a'/%3E%3Cpath transform='translate(28 28) scale(.72)' fill='%23e9e6df' d='M16.6 87.2V108.1H52.7C44.2 130.3 29.6 148.4 12 158.8C17.4 162.1 26.2 170.6 29.9 175.4C52.7 160.1 71.9 131.2 80.8 92.6L66 86.5L62.1 87.2ZM56.7 31.8C73.7 36.2 95.2 43.4 111.1 50.5H42.1V71.7H88.7V160.5C88.7 163.4 87.6 164.3 84.3 164.5C81 164.7 69.3 164.7 60.1 164.2C63.2 170.1 66.5 180.1 67.6 186.3C83.4 186.3 94.5 186.2 102.2 182.6C110.2 178.9 112.6 172.8 112.6 160.8V118.5C126.4 144 145.7 163.8 172.5 176C175.8 169.9 182.8 160.6 188 156.2C166.4 147.9 149.4 134 136.4 116.3C150.5 106.7 167.3 92.8 181.5 80.2L161.2 65.1C152.3 76 138.3 89.1 125.7 99.3C120.3 89.1 116.1 78.2 112.6 66.5V51C117 53 121.1 55.1 124.2 56.9L136.1 36.4C120.3 28.1 89.3 18.1 67.8 13.7Z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-  <link rel="stylesheet" href="css/tokens.css?v=20270101a">
-  <link rel="stylesheet" href="css/site.css?v=20270101a">
-  <link rel="stylesheet" href="css/bike.css?v=20270101a">
-  <link rel="stylesheet" href="css/config.css?v=20270101a">
+  <link rel="stylesheet" href="css/tokens.css?v=20270101c">
+  <link rel="stylesheet" href="css/site.css?v=20270101c">
+  <link rel="stylesheet" href="css/bike.css?v=20270101c">
+  <link rel="stylesheet" href="css/config.css?v=20270101c">
+  <link rel="stylesheet" href="css/kaart.css?v=20270101c">
   <!-- Zonder JavaScript blijft het menu gewoon open staan -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -50,12 +51,12 @@
 <section class="st-scene dark" id="top">
   <div class="hero_text">
     <h1>Je laatste<br>fiets.</h1>
-    <p class="hero_sub">Eén titanium frame dat racefiets en gravelbike is. Gebouwd om te houden, te onderhouden en mee door te rijden.</p>
+    <p class="hero_sub">Eén titanium frame goed voor de weg en op gravel. Gebouwd om te houden, te onderhouden en mee door te rijden.</p>
     <div class="actions">
       <a class="btn" href="#contact">Vraag je fiets aan</a>
       <a class="more" href="#configurator">Stel je fiets samen</a>
     </div>
-    <p class="hero_price">Complete fiets <span data-key="prijs">vanaf €5.499</span>, met aluminium wielen. Afgebeeld met carbon wielen.</p>
+    <p class="hero_price">Complete fiets <span data-key="prijs">vanaf €5.499</span></p>
   </div>
 
   <!-- Het podium blijft staan tijdens het scrollen. js/bike.js tekent hier de fiets en regelt de beweging. -->
@@ -72,7 +73,7 @@
       <p data-label="zadel"><strong>Zadel</strong><span>Selle Italia of je eigen</span></p>
       <p data-label="cockpit"><strong>Carbon cockpit</strong></p>
       <p data-label="frame"><strong>Titanium frame</strong><span>3Al/2.5V</span></p>
-      <p data-label="serie"><strong>Eigen <i>serienummer</i></strong><span>Elke fiets <i>is genummerd</i></span></p>
+      <p data-label="serie"><strong>Persoonlijk <i>serienummer</i></strong><span>Elke fiets <i>is genummerd</i></span></p>
       <p data-label="groep"><strong>Shimano 105</strong><span>Standaard, een andere groep op aanvraag</span></p>
       <p data-label="wiel"><strong>Wielset</strong><span>Aluminium of carbon</span></p>
     </div>
@@ -90,7 +91,7 @@
       <li class="st-step">
         <h2>Eén frame. Dat blijft.</h2>
         <p>Titanium roest niet en heeft geen lak nodig.</p>
-        <p class="st-alleen-lijst">Achter op de zitbuis staat het eigen serienummer van jouw fiets.</p>
+        <p class="st-alleen-lijst">Achter op de zitbuis staat het persoonlijke serienummer van jouw fiets.</p>
       </li>
       <li class="st-step">
         <h2>Andere banden of een tweede wielset, en je staat op gravel.</h2>
@@ -112,7 +113,7 @@
       </div>
       <div class="echt_text">
         <h2 id="echt_kop">Titanium is tijdloos.</h2>
-        <p>Het roest niet en heeft geen lak nodig. Slijtdelen zoals ketting, banden en remblokken vervang je. Het frame blijft de basis.</p>
+        <p>Het roest niet en heeft geen lak nodig. Onderdelen zoals ketting, banden en remblokken vervang je als het nodig is. Het frame blijft de basis.</p>
       </div>
     </section>
 
@@ -121,8 +122,8 @@
       <div class="wrap">
         <h2 class="manifest_lead" id="manifest_kop">De fietsindustrie draait op vernieuwen.</h2>
         <div class="manifest_cols">
-          <p>Elk jaar nieuwe jaargangen, nieuwe redenen om te upgraden, en steeds weer andere onderdelen. Een fiets van vijf jaar oud is technisch vaak prima, maar voelt al verouderd.</p>
-          <p>We kiezen elk onderdeel op kwaliteit en levensduur, niet op jaargang. Slijtdelen gaan niet eeuwig mee, maar wat je vervangt komt terug op een frame dat blijft.</p>
+          <p>Elk jaar nieuwe jaargangen, nieuwe redenen om te upgraden, en steeds weer andere onderdelen. Een fiets van vijf jaar oud is technisch prima, maar voelt al verouderd.</p>
+          <p>We kiezen elk onderdeel op kwaliteit en levensduur, niet op jaargang. Natuurlijk moet je onderdelen vervangen, maar wat je vervangt komt terug op een frame dat blijft.</p>
         </div>
       </div>
     </section>
@@ -157,13 +158,13 @@
     <section class="materiaal light" id="materiaal" aria-labelledby="materiaal_kop">
       <div class="materiaal_text">
         <h2 id="materiaal_kop">Geborsteld titanium, geen lak</h2>
-        <p class="lead">Het frame is gebouwd uit 3Al/2.5V titanium buizen. De fiets zetten we in Nederland in elkaar. De afwerking is geborsteld metaal, dus lichte krassen poets je weg in plaats van dat je ze overspuit.</p>
+        <p class="lead">Het frame is gebouwd uit 3Al/2.5V titanium buizen. Elke fiets is uniek en wordt met zorg in Nederland in elkaar gezet. Lichte krassen poets je weg in plaats van dat je ze overspuit.</p>
         <dl class="facts">
           <div><dt>Legering</dt><dd data-key="legering">3Al/2.5V titanium</dd></div>
           <div><dt>Afwerking</dt><dd>Geborsteld, ongelakt</dd></div>
           <div><dt>Assemblage</dt><dd>Nederland</dd></div>
           <div><dt>Remmen</dt><dd>Hydraulische schijfremmen, flat mount</dd></div>
-          <div><dt>Serienummer</dt><dd>Eigen nummer achterop, logo voorop</dd></div>
+          <div><dt>Serienummer</dt><dd>Persoonlijk nummer achterop, logo voorop</dd></div>
         </dl>
       </div>
       <div class="materiaal_photo">
@@ -223,11 +224,39 @@
           </dl>
         </div>
 
-        <!-- site.js zet hier een echte tabel zodra data.js echte waarden heeft -->
-        <div class="geo_sizes" id="geo_sizes">
-          <ul id="geo_maten" aria-label="Framematen"><li>S</li><li>M</li><li>L</li><li>XL</li></ul>
-          <p>De volledige geometrietabel staat hier zodra de eerste meetronde is afgerond.</p>
+        <!-- Kaart met bikefitters. js/kaart.js vult hem uit de Google Sheet. Zonder bikefitters blijft dit zo staan. -->
+        <div class="kaart" id="bikefitters">
+          <div class="kaart_zoek">
+            <h3>Bikefitters bij jou in de buurt</h3>
+            <p class="kaart_voorbeeld" id="kaart_voorbeeld" hidden>Voorbeeldgegevens</p>
+            <div id="kaart_leeg">
+              <p class="kaart_intro" id="kaart_leeg_tekst">We bouwen nu aan ons netwerk van bikefitters. Laat je gegevens achter, dan zoeken we samen iemand bij jou in de buurt.</p>
+              <a class="btn" href="#contact">Laat je gegevens achter</a>
+            </div>
+            <div id="kaart_vol" hidden>
+              <p class="kaart_intro">Vul je postcode in en zie welke bikefitters het dichtst bij je zitten. Of kies een pin op de kaart.</p>
+              <form class="kaart_form" id="kaart_form" novalidate>
+                <label for="kaart_postcode">Jouw postcode</label>
+                <div class="kaart_veld">
+                  <input id="kaart_postcode" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" placeholder="3511 AB" aria-describedby="kaart_fout">
+                  <button class="btn" type="submit">Zoek</button>
+                </div>
+                <p class="kaart_fout" id="kaart_fout" role="alert"></p>
+              </form>
+              <p class="kaart_kop" id="kaart_kop" role="status"></p>
+              <ol class="kaart_lijst" id="kaart_lijst" aria-labelledby="kaart_kop"></ol>
+            </div>
+          </div>
+          <div class="kaart_vak">
+            <div class="kaart_land" id="kaart_land">
+              <img src="img/nederland.svg" width="2710" height="3200" loading="lazy" alt="Kaart van Nederland met de provinciegrenzen">
+              <div class="kaart_pinnen" id="kaart_pinnen" role="group" aria-label="Bikefitters op de kaart"></div>
+            </div>
+            <div class="kaart_kaartje" id="kaart_kaartje" role="region" aria-labelledby="kaart_kaartje_kop" tabindex="-1" hidden></div>
+            <p class="kaart_bron">Kaart: CBS en Kadaster, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl" target="_blank" rel="noopener">CC BY 4.0</a>, vereenvoudigd</p>
+          </div>
         </div>
+
       </div>
     </section>
 
@@ -237,7 +266,7 @@
     <header class="c-intro">
       <h2 id="c_kop">Kies jouw opbouw</h2>
       <p>Elke fiets krijgt standaard een mechanische Shimano 105: betrouwbaar, zonder accu en goed te onderhouden. Jij kiest de wielen, aluminium of carbon. Een andere groepenset kan op aanvraag.</p>
-      <p>De configurator geeft de richting aan. De definitieve specificatie bespreken en leggen we altijd samen vast tijdens het intakegesprek, zodat de fiets exact aansluit op jouw verwachtingen.</p>
+      <p>De definitieve specificatie bespreken en leggen we altijd samen vast tijdens het intakegesprek, zodat de fiets exact aansluit op jouw verwachtingen.</p>
     </header>
 
     <div class="c-raster">
@@ -254,7 +283,7 @@
         <div class="c-totaal" id="c_totaal">
           <p class="c-keuze" data-c="keuze"></p>
           <dl class="c-cijfers">
-            <div class="c-prijs"><dt>Totaal vanaf</dt><dd><span data-c="prijs">€5.499</span> <small>indicatief</small> <small data-c="extra"></small></dd></div>
+            <div class="c-prijs"><dt>Totaal vanaf</dt><dd><span data-c="prijs">€5.499</span> <small data-c="extra"></small></dd></div>
           </dl>
           <div class="c-acties">
             <a class="c-knop" href="#contact" data-c-aanvraag>Vraag deze opbouw aan</a>
@@ -284,7 +313,7 @@
   <!-- Balk onderin: alleen zichtbaar als het totaal hierboven uit beeld is -->
   <div class="c-balk" id="c_balk" role="region" aria-label="Totaal van jouw opbouw">
     <div class="c-balk-in">
-      <p><span class="c-balk-label">Totaal vanaf, indicatief</span> <strong data-c="prijs">€5.499</strong> <small data-c="extrakort"></small></p>
+      <p><span class="c-balk-label">Totaal vanaf</span> <strong data-c="prijs">€5.499</strong> <small data-c="extrakort"></small></p>
       <a class="c-knop" href="#contact" data-c-aanvraag>Vraag deze opbouw aan</a>
     </div>
   </div>
@@ -298,12 +327,12 @@
           <p class="prijs_value" data-key="prijs">vanaf €5.499</p>
           <dl class="prijs_rows">
             <div><dt>Basisopbouw</dt><dd>Mechanische Shimano 105, aluminium wielset van DT Swiss, carbon geïntegreerd stuur en een Selle Italia zadel. Carbon wielen kies je in de <a href="#configurator">configurator</a> hierboven. Een andere groepenset kan op aanvraag.</dd></div>
-            <div><dt>Levertijd</dt><dd data-key="levertijd">wordt nog bepaald</dd></div>
+            <div><dt>Levertijd</dt><dd data-key="levertijd">4-6 maanden</dd></div>
             <div><dt>Meegeleverd</dt><dd>Bij elke fiets een complete poetsset om het titanium in topconditie te houden.</dd></div>
-            <div><dt>Zelf kiezen</dt><dd>Pedalen en bidonhouders zitten er niet bij. Die zijn persoonlijk, dus je kiest ze zelf.</dd></div>
+            <div><dt>Zelf kiezen</dt><dd>Pedalen zitten er niet bij. Die zijn persoonlijk, dus je kiest ze zelf.</dd></div>
           </dl>
-          <p class="prijs_note">De foto's tonen een fiets met carbon wielen (vanaf €6.499), nog zonder gravure. Pedalen, bidonhouders en zadeltas horen er niet bij.</p>
-          <p class="prijs_ask">Serieuze interesse? Laat je gegevens achter, dan hoor je de definitieve prijs als eerste.</p>
+          <p class="prijs_note">De foto's tonen een fiets met carbon wielen (vanaf €6.499), nog zonder gravure. Pedalen en zadeltas horen er niet bij.</p>
+          <p class="prijs_ask">Interesse? Laat je gegevens achter, dan plannen we een gesprek in!</p>
           <a class="btn" href="#contact">Vraag je fiets aan</a>
         </div>
         <div class="prijs_photo">
@@ -361,7 +390,7 @@
         <h3 id="k_kaart_kop">Jouw opbouw</h3>
         <dl id="k_onderdelen"></dl>
         <dl class="k-totaal">
-          <div><dt>Totaal vanaf <small>indicatief</small></dt><dd><span data-c="prijs">€5.499</span> <small data-c="extra"></small></dd></div>
+          <div><dt>Totaal vanaf</dt><dd><span data-c="prijs">€5.499</span> <small data-c="extra"></small></dd></div>
         </dl>
         <label class="k-vink" for="f_opbouw"><input type="checkbox" id="f_opbouw" name="opbouw" value="ja"><span>Stuur mijn opbouw mee</span></label>
         <a class="c-tekstknop" href="#configurator">Opbouw aanpassen</a>
@@ -401,9 +430,10 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=20270101a"></script>
-  <script src="js/bike.js?v=20270101a"></script>
-  <script src="js/config.js?v=20270101a"></script>
-  <script src="js/site.js?v=20270101a"></script>
+  <script src="js/data.js?v=20270101c"></script>
+  <script src="js/bike.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/site.js?v=20270101c"></script>
+  <script src="js/kaart.js?v=20270101c"></script>
 </body>
 </html>
