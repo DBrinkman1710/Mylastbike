@@ -744,7 +744,7 @@
       serie: { p: [474, 262], kant: 'r', lijn: [[486, 262], [520, 262], [634, 440]] },
       groep: { p: [650, 976], kant: 'b' },
       wiel: { p: [1624, 294], kant: 'o', lijn: [[1624, 304], [1624, 346]] },
-      houders: { p: [802, 384], kant: 'o' }
+      houders: { p: [826, 386], kant: 'o' }
     },
     staand: {
       cockpit: { p: [1186, -92], kant: 'm' }, zadel: { p: [626, -78], kant: 'l' }, frame: { p: [796, 400], kant: 'm' },
