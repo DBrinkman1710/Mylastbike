@@ -15,16 +15,13 @@
     if (v) el.href = "mailto:" + v;
   });
 
-  // Kon het fietsmodel niet getekend worden, dan staat er een foto in de hero
+  // Kon het fietsmodel niet getekend worden, dan blijft de foto in de hero staan
   window.addEventListener("load", function () {
     var plek = document.querySelector(".st-bike");
     if (!plek || plek.querySelector("svg")) return;
-    var foto = new Image();
-    foto.className = "st-photo";
-    foto.src = "img/road.webp";
-    foto.alt = "De titanium fiets in road opzet, zijaanzicht";
+    var foto = plek.querySelector(".st-foto");
+    if (foto) foto.style.cssText = "opacity:1";
     plek.closest(".st-scene").classList.remove("st-live", "st-kalm");
-    plek.appendChild(foto);
   });
 
   // ───── 2. Menu op kleine schermen ─────

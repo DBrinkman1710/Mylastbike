@@ -442,9 +442,11 @@
     }
 
     // Een onderdeel verschoven neerzetten. Wielen rollen zonder slippen: hoek = afstand / straal.
-    function plaats(k, x, y, s, dek) {
+    // r is optioneel: graden om het eigen draaipunt, alleen de scrollscene gebruikt dat voor de crank.
+    function plaats(k, x, y, s, dek, r) {
       const d = DRAAIPUNT[k];
-      const tr = !x && !y && s === 1 ? '' : 'translate(' + n1(x + d[0] * (1 - s)) + ' ' + n1(y + d[1] * (1 - s)) + ')' + (s === 1 ? '' : ' scale(' + s.toFixed(4) + ')');
+      let tr = !x && !y && s === 1 ? '' : 'translate(' + n1(x + d[0] * (1 - s)) + ' ' + n1(y + d[1] * (1 - s)) + ')' + (s === 1 ? '' : ' scale(' + s.toFixed(4) + ')');
+      if (r) tr += ' rotate(' + r.toFixed(2) + ' ' + d[0] + ' ' + d[1] + ')';
       delen[k].forEach(g => zet(g, tr, dek));
       if (rot[k]) {
         const hoek = x / (st.mode === 'gravel' ? R_GRAVEL : R_ROAD) * 57.2958 + st.draai * 360;
@@ -494,7 +496,7 @@
       },
       spin(turns) { st.draai = +turns || 0; werkBij(); return api; },
       // Alleen voor de scrollscene: elk onderdeel los neerzetten en de camera in schermpixels
-      scene: { plaats, kettingDicht, vloer, draai(t) { st.draai = t; }, cam(c) { cam.setAttribute('transform', c ? 'translate(' + (c.x - c.vx * c.z).toFixed(2) + ' ' + (c.y - c.vy * c.z).toFixed(2) + ') scale(' + c.z.toFixed(5) + ')' : ''); }, lift() {}, klaar() {} }
+      scene: { plaats, frame(dek) { delen.frame.forEach(g => zet(g, '', dek)); }, kettingDicht, vloer, draai(t) { st.draai = t; }, cam(c) { cam.setAttribute('transform', c ? 'translate(' + (c.x - c.vx * c.z).toFixed(2) + ' ' + (c.y - c.vy * c.z).toFixed(2) + ') scale(' + c.z.toFixed(5) + ')' : ''); }, lift() {}, klaar() {} }
     };
     api.setMode(o.mode);
     // pas na de eerste tekening overgangen aanzetten, anders flitst de beginstand
@@ -606,7 +608,8 @@
     const stand = {}, api = {
       klaar: klaar, doos: doos,
       stop() { gestopt = true; doos.remove(); },
-      plaats(k, x, y, s, dek) { stand[k] = [x, y, s, dek]; },
+      plaats(k, x, y, s, dek, r) { stand[k] = [x, y, s, dek, r]; },
+      frame(dek) { stand.frame = [0, 0, 1, dek]; },
       vloer(ax, ad, vx, vd, dek) { stand.achterschaduw = [ax, 0, 1, ad]; stand.voorschaduw = [vx, 0, 1, vd]; stand.gloed = [0, 0, 1, dek]; },
       kettingDicht(t) { api.ketting = t; },
       draai(t) { api.spin = t; },
@@ -631,6 +634,8 @@
           if (l.draait) {
             const hoek = p[0] / (api.mode === 'gravel' ? R_GRAVEL : R_ROAD) * 57.2958 + api.spin * 360;
             tr = 'translate3d(' + (op(d[0], 0) - l.b / 2).toFixed(2) + 'px,' + (op(d[1], 1) - l.h / 2).toFixed(2) + 'px,0) rotate(' + (hoek % 360).toFixed(2) + 'deg) scale(' + k.toFixed(4) + ')';
+          } else if (p[4]) {
+            tr = 'translate3d(' + op(d[0], 0).toFixed(2) + 'px,' + op(d[1], 1).toFixed(2) + 'px,0) rotate(' + p[4].toFixed(2) + 'deg) scale(' + k.toFixed(4) + ') translate(' + ((l.vak[0] - d[0]) / l.basis).toFixed(2) + 'px,' + ((l.vak[1] - d[1]) / l.basis).toFixed(2) + 'px)';
           } else tr = 'translate3d(' + op(l.vak[0], 0).toFixed(2) + 'px,' + op(l.vak[1], 1).toFixed(2) + 'px,0) scale(' + k.toFixed(4) + ')';
           if (tr !== l.tr) { l.tr = tr; st.transform = tr; }
         });
@@ -643,9 +648,15 @@
 
   /* ---------- 6. De scrollscene ---------- */
   /* Een fiets, een doorlopend beeld:
-     hero > rijdt mee naar het midden > uit elkaar > alleen het frame > gravelonderdelen erop > klaar.
+     hero met foto > de foto gaat over in de tekening en rijdt naar het midden > uit elkaar > alleen het frame > gravelonderdelen erop > klaar.
      Tijden zijn delen van de scrollafstand (0 tot 1). */
   const TIJD = { reis: [.01, .215], uiteen: [.255, .395], weg: [.525, .63], frame: [.57, .65], wissel: .66, terug: [.68, .88] };
+  /* De foto in de hero ligt precies over de tekening en gaat tijdens de rit naar het midden daarin over.
+     op = tekening komt op onder de foto, opWiel = de wielen iets later, anders staan er dubbele spaken,
+     af = foto verdwijnt, wiel = wielen draaien, arm = crank draait naar horizontaal
+     hoek = stand van de crank op de foto in graden, vak = stuk van de tekening dat de foto beslaat
+     wacht = zo lang (ms) krijgt de foto om te laden, daarna komt de tekening */
+  const FOTO = { op: [.045, .09], opWiel: [.065, .105], af: [.08, .145], wiel: [.07, .215], arm: [.14, .235], hoek: -44.3, vak: [40, 12, 1560, 974], wacht: 2500 };
   // Wanneer elk bijschrift staat, in de volgorde van de lijst in story.html
   const TEKST = [[.165, .275], [.29, .53], [.59, .7], [.715, 2]];
   const LABELS = [.385, .415, .505, .53];
@@ -704,6 +715,34 @@
     const stappen = [].slice.call(lijst.children), labels = [].slice.call(labelVak.querySelectorAll('[data-label]'));
     const fiets = mount(doek, { mode: 'road', assembled: true, ground: 'dark', label: 'Getekend model van de titanium fiets' });
 
+    // Foto: 'wacht' (laadt nog), 'klaar', of 'weg' (mislukt of te laat, dan alleen de tekening)
+    const foto = q('.st-foto');
+    let fotoStaat = foto ? 'wacht' : 'weg', fotoLaat = false, fotoZ = 1;
+    function zetFoto(staat) {
+      if (fotoStaat === staat) return;
+      fotoStaat = staat;
+      foto.style.display = staat === 'weg' ? 'none' : '';
+      leesVoor();
+      kiesVeilig();
+      const el = staat === 'weg' ? doek : foto;
+      if (el.animate && !rustig.matches) el.animate([{ opacity: 0 }, { opacity: getComputedStyle(el).opacity }], { duration: 350, easing: 'ease-out' });
+    }
+    // een schermlezer hoort de fiets een keer: de foto, of anders de tekening
+    function leesVoor() { if (fotoStaat === 'weg') fiets.svg.removeAttribute('aria-hidden'); else fiets.svg.setAttribute('aria-hidden', 'true'); }
+    function volgFoto() {
+      if (!foto) return;
+      const mis = () => { if (fotoStaat === 'wacht') zetFoto('weg'); };
+      const goed = () => {
+        const af = () => { if (fotoStaat === 'wacht') zetFoto('klaar'); else fotoLaat = true; };
+        if (foto.decode) foto.decode().then(af, af); else af();
+      };
+      setTimeout(mis, FOTO.wacht);
+      if (foto.complete) { if (foto.naturalWidth) goed(); else mis(); return; }
+      foto.addEventListener('load', goed);
+      foto.addEventListener('error', mis);
+    }
+    leesVoor();
+
     // Studiolicht als klein plaatje: een vlak van 260vw breed kost op een telefoon te veel geheugen
     (function () {
       const cv = document.createElement('canvas'), g = cv.getContext('2d');
@@ -742,6 +781,9 @@
         const ht = heroTekst.offsetHeight, rest = Math.max(H - ht - 6, 150);
         houding.hero = pas(VAK.fiets, B * .035, ht, B * .93, rest);
       } else houding.hero = pas(VAK.fiets, B * .012, H * .04, heroTekst.offsetLeft - B * .02, H * .93);
+      // breedte van de foto past bij de hero, daarna alleen nog transform
+      fotoZ = houding.hero.z;
+      if (foto) foto.style.width = ((FOTO.vak[2] - FOTO.vak[0]) * fotoZ).toFixed(2) + 'px';
       eind = naast ? .795 : TEKST[3][0];      // liggend rolt het achterwiel eerst langs het bijschrift
       const los = naast ? VAK.liggend.slice(0, 3).concat(1120) : VAK.liggend;      // kleine tekening: het label onder de ketting vraagt meer ruimte
       const a = pas(los, x0, T, breed, hoog), b = pas(VAK.staand, x0, T, breed, hoog);
@@ -806,8 +848,16 @@
       licht.style.opacity = helder.toFixed(3);
     }
 
+    // De foto volgt dezelfde camera als de tekening
+    function plaatsFoto(c, dek) {
+      foto.style.transform = 'translate3d(' + (c.x + (FOTO.vak[0] - c.vx) * c.z).toFixed(2) + 'px,' + (c.y + (FOTO.vak[1] - c.vy) * c.z).toFixed(2) + 'px,0) scale(' + (c.z / fotoZ).toFixed(5) + ')';
+      foto.style.opacity = dek.toFixed(3);
+    }
+
     // De volle scene
     function toonVol(v) {
+      // te late foto: pas gebruiken als hij op dit punt toch niet te zien is
+      if (fotoLaat && v >= FOTO.arm[1]) { fotoLaat = false; fotoStaat = 'klaar'; foto.style.display = ''; leesVoor(); }
       const sc = lagen || fiets.scene;
       const h = houding, bereik = (r, t) => deel(t, r[0], r[1]);
       const reis = bereik(TIJD.reis, v), u = bereik(TIJD.uiteen, v), w = bereik(TIJD.weg, v), t = bereik(TIJD.terug, v);
@@ -822,8 +872,13 @@
       sc.cam(c);
       zetLicht(c, 1 - .38 * zacht(reis));
 
+      // overgang van foto naar tekening
+      const metFoto = fotoStaat !== 'weg', op = metFoto ? zacht(bereik(FOTO.op, v)) : 1, opWiel = metFoto ? zacht(bereik(FOTO.opWiel, v)) : 1;
+      const hoek = metFoto ? FOTO.hoek * (1 - zacht(bereik(FOTO.arm, v))) : 0;
+      if (foto) plaatsFoto(c, fotoStaat === 'klaar' ? 1 - zacht(bereik(FOTO.af, v)) : 0);
+
       // wielen draaien mee tijdens de rit omlaag, bovenop de afstand die ze zijwaarts afleggen
-      sc.draai(zacht(reis) * 1.25);
+      sc.draai(zacht(metFoto ? bereik(FOTO.wiel, v) : reis) * 1.25);
 
       let wa = [0, 1], wv = [0, 1];
       ONDERDELEN.forEach(k => {
@@ -843,10 +898,10 @@
           sch = 1 + (d.s - 1) * a;
           dek = 1 - (k === 'rem' || k === 'voorder' ? zacht(deel(b0, .1, .5)) : zacht(deel(b0, .72, 1)));
         }
-        sc.plaats(k, x, y, sch, dek);
+        sc.plaats(k, x, y, sch, dek * (k === 'voorwiel' || k === 'achterwiel' ? opWiel : op), DRAAIPUNT[k] === BB ? hoek : 0);
         if (k === 'achterwiel') wa = [x, dek]; else if (k === 'voorwiel') wv = [x, dek];
       });
-      if (lagen) lagen.plaats('frame', 0, 0, 1, 1);
+      sc.frame(op);
       const opGrond = t > 0 || v >= TIJD.wissel ? 1 : 1 - zacht(deel(u, 0, .4));
       sc.kettingDicht(t > 0 ? zacht(bereik(DEEL.ketting.t[2], t)) : 1);
       sc.vloer(wa[0], wa[1] * opGrond, wv[0], wv[1] * opGrond, t > 0 || v >= TIJD.wissel ? zacht(deel(t, .3, .7)) : opGrond);
@@ -910,6 +965,10 @@
         fiets.svg.setAttribute('viewBox', '40 12 1520 962');
         fiets.scene.cam(); fiets.scene.draai(0); mode = 'road';
         fiets.setMode('road').setProgress(1);
+        // met foto blijft van de tekening alleen de vloer over
+        fiets.scene.frame(fotoStaat === 'weg' ? 1 : 0);
+        if (fotoStaat !== 'weg') ONDERDELEN.forEach(k => fiets.scene.plaats(k, 0, 0, 1, 0));
+        if (foto) { foto.style.width = foto.style.transform = ''; foto.style.opacity = fotoStaat === 'klaar' ? 1 : 0; }
         if (!slotFiets) slotFiets = mount(q('.st-end'), { mode: 'gravel', ground: 'dark', label: 'Getekend model van de titanium fiets in gravel opzet' });
       } else {
         plakt = parseFloat(getComputedStyle(podium).top) || 0;
@@ -933,6 +992,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(naLetters);
     if (window.ResizeObserver) new ResizeObserver(() => { if (Math.abs(heroTekst.offsetHeight - tekstHoogte) > 1 && soort !== 'vast') naLetters(); }).observe(heroTekst);
     kiesVeilig();
+    volgFoto();
 
     // mylastbike.com/?test toont onderin wat dit toestel met de scene doet, handig bij een melding
     if (/[?&]test\b/.test(location.search)) {
@@ -940,8 +1000,8 @@
       t.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;margin:0;padding:8px 12px;background:#fff;color:#000;font:13px/1.4 system-ui;overflow-wrap:anywhere';
       document.body.appendChild(t);
       setInterval(() => {
-        t.textContent = 'versie 20261229d | scene: ' + soort + (sectie.classList.contains('st-live') ? '' : ' (uit)') + ' | stand ' + Math.round(s * 100) + '% | tekening: ' + (lagen ? 'plaatjes' : 'svg') +
-          ' | minder beweging: ' + (rustig.matches ? 'aan' : 'uit') + ' | ' + innerWidth + 'x' + innerHeight + ' | fout: ' + (laatsteFout || 'geen') + ' | ' + navigator.userAgent;
+        t.textContent = 'versie 20270101a | scene: ' + soort + (sectie.classList.contains('st-live') ? '' : ' (uit)') + ' | stand ' + Math.round(s * 100) + '% | tekening: ' + (lagen ? 'plaatjes' : 'svg') +
+          ' | foto: ' + fotoStaat + ' | minder beweging: ' + (rustig.matches ? 'aan' : 'uit') + ' | ' + innerWidth + 'x' + innerHeight + ' | fout: ' + (laatsteFout || 'geen') + ' | ' + navigator.userAgent;
       }, 300);
     }
   }
